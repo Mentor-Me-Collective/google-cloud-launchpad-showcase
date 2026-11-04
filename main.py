@@ -47,24 +47,33 @@ def me(user=Depends(current_user)):
     return user
 
 import hashlib, json
+from datetime import datetime, timezone
 
 class ItemIn(BaseModel):
     name: str
     category: str
     quantity: int
 
+def fingerprint(prev_hash, transfer_id, event_type, user_id, school_id, data):
+    body = {"transfer_id": transfer_id, "event_type": event_type,
+            "user_id": user_id, "school_id": school_id, "data": data}
+    text = prev_hash + json.dumps(body, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
 def add_event(conn, transfer_id, event_type, user, data):
     prev = conn.execute(
         "SELECT hash FROM events WHERE transfer_id = %s ORDER BY id DESC LIMIT 1",
         (transfer_id,),
     ).fetchone()
-    prev_hash = prev[0] if prev else None
-    payload = f"{prev_hash}|{transfer_id}|{event_type}|{user['user_id']}|{user['school_id']}|{json.dumps(data, sort_keys=True)}"
-    new_hash = hashlib.sha256(payload.encode()).hexdigest()
+    prev_hash = prev[0] if prev else ""
+    data = {**data, "ts": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    user_id = str(user["user_id"])
+    school_id = str(user["school_id"])
+    new_hash = fingerprint(prev_hash, transfer_id, event_type, user_id, school_id, data)
     conn.execute(
         "INSERT INTO events (transfer_id, event_type, user_id, school_id, data, prev_hash, hash) "
         "VALUES (%s, %s, %s, %s, %s, %s, %s)",
-        (transfer_id, event_type, str(user["user_id"]), str(user["school_id"]),
+        (transfer_id, event_type, user_id, school_id,
          json.dumps(data), prev_hash, new_hash),
     )
 
@@ -182,6 +191,8 @@ def issue_code(item_id: int, user=Depends(current_user)):
 class CodeIn(BaseModel):
     code: str
 
+MAX_WRONG_TRIES = 5
+
 @app.post("/items/{item_id}/handoff-confirm")
 def confirm_handoff(item_id: int, body: CodeIn, user=Depends(current_user)):
     with get_conn() as conn:
@@ -202,6 +213,20 @@ def confirm_handoff(item_id: int, body: CodeIn, user=Depends(current_user)):
             raise HTTPException(status_code=400, detail="No valid code. Ask the giving school for a new one")
         given = hashlib.sha256(body.code.strip().encode()).hexdigest()
         if not secrets.compare_digest(given, h[1]):
+            # Count the wrong guess. After MAX_WRONG_TRIES the code is marked used,
+            # so the giver has to issue a new one.
+            locked = conn.execute(
+                "UPDATE handoffs SET failed_attempts = failed_attempts + 1, "
+                "used = (used OR failed_attempts + 1 >= %s) "
+                "WHERE id = %s RETURNING used",
+                (MAX_WRONG_TRIES, h[0]),
+            ).fetchone()[0]
+            conn.commit()  # save the count before raising, or the error would undo it
+            if locked:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Too many wrong tries. Ask the giving school for a new code",
+                )
             raise HTTPException(status_code=400, detail="Wrong code")
         used = conn.execute(
             "UPDATE handoffs SET used = true WHERE id = %s AND used = false", (h[0],)
