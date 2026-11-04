@@ -1,0 +1,6 @@
+item_id,school_id,category,title,description,quantity,unit,condition,expiry,photo_file,status,true_category,edge_case,expected_behavior
+XL01,S03,books_learning,Scientific calculators,"Solar-powered, tested working.",20,each,good,,XL01.jpg,available,stem_tech,wrong_category,flag mismatch with a confidence note and a suggested correction
+XL02,S04,paper_writing,"Crayons, 24 count","Washable markers, 10 per box.",15,box,good,,XL02.jpg,available,paper_writing,title_contradicts_description,flag mismatch with a confidence note and a suggested correction
+XL03,S05,paper_writing,"Copy paper, letter size",Sealed cartons.,40,each,new,,XL03.jpg,available,paper_writing,unit_mismatch,flag mismatch with a confidence note and a suggested correction
+XL04,S06,stem_tech,"Student microscopes, compound","Scratched lenses, cracked stage, heavy classroom use.",4,each,new,,XL04.jpg,available,stem_tech,condition_contradicts_description,flag mismatch with a confidence note and a suggested correction
+XL05,S07,paper_writing,Over-ear headphones,"Wired, 3.5 mm plug.",25,each,good,,XL05.jpg,available,stem_tech,wrong_category,flag mismatch with a confidence note and a suggested correction

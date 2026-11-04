@@ -1,0 +1,31 @@
+need_id,school_id,category,description,quantity,min_condition,needed_by,status
+N01,S01,books_learning,Our classrooms need fraction tiles,3,usable,2026-11-30,open
+N02,S06,stem_tech,Graphing calculators (TI-84 style),20,usable,2026-12-23,open
+N03,S09,paper_writing,Braille embossing paper,15,usable,2027-01-18,open
+N04,S07,books_learning,Spanish-language Grade 8 science textbooks,30,usable,2026-12-24,open
+N05,S05,paper_writing,"Our classrooms need sticky notes, 3x3",50,usable,2027-01-06,open
+N06,S02,stem_tech,"Our classrooms need wooden rulers, 12 inch",2,usable,2026-12-26,open
+N07,S08,stem_tech,Looking for basic four-function calculators,22,usable,2027-01-05,open
+N08,S04,stem_tech,"Our classrooms need balance scales, student",4,usable,2026-12-22,open
+N09,S03,books_learning,Our classrooms need number line posters,1,usable,2027-01-24,open
+N10,S10,stem_tech,Arduino starter kits,12,usable,2026-12-01,open
+N11,S09,stem_tech,Looking for compasses and protractors,18,good,2026-12-09,open
+N12,S09,books_learning,Our classrooms need us history textbooks,48,usable,2027-01-07,open
+N13,S03,stem_tech,"Looking for digital thermometers, lab",44,usable,2027-01-02,open
+N14,S02,stem_tech,Looking for metric measuring tapes,17,usable,2026-12-07,open
+N15,S01,books_learning,"Seeking grade 6 novels, class set for next term",1,usable,2027-01-26,open
+N16,S08,paper_writing,"Our classrooms need colored pencils, 12 count",1,usable,2026-12-23,open
+N17,S09,books_learning,"Looking for classroom globes, 12 inch",6,usable,2027-01-05,open
+N18,S07,stem_tech,Our classrooms need rock and mineral kits,3,good,2027-01-24,open
+N19,S09,stem_tech,"Seeking safety goggles, clear for next term",7,usable,2026-11-15,open
+N20,S06,paper_writing,"Looking for copy paper, letter size",22,good,2026-12-23,open
+N21,S02,paper_writing,Seeking number 2 pencils for next term,16,usable,2026-12-21,open
+N22,S09,stem_tech,Our classrooms need scientific calculators,36,usable,2026-12-11,open
+N23,S09,paper_writing,"Looking for washable markers, classic colors",4,usable,2027-01-09,open
+N24,S03,paper_writing,"Our classrooms need pocket folders, assorted",24,usable,2027-01-28,open
+N25,S09,books_learning,"Looking for poetry anthologies, class set",2,usable,2026-12-26,open
+N26,S01,paper_writing,"Our classrooms need erasers, block style",14,usable,2027-01-13,open
+N27,S02,books_learning,Periodic table wall charts,10,usable,2027-01-10,open
+N28,S05,books_learning,Looking for spanish-english dictionaries,48,usable,2027-01-10,open
+N29,S09,books_learning,Seeking multiplication flashcards for next term,5,usable,2026-12-12,open
+N30,S09,paper_writing,"Our classrooms need three-ring binders, 1 inch",40,usable,2027-01-19,open
