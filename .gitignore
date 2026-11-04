@@ -1,3 +1,3 @@
-security/test_files/huge.jpg
+.env
+.venv/
 __pycache__/
-.pytest_cache/
