@@ -1,0 +1,22 @@
+user_id,name,email,school_id,role
+U01,Maria Alvarez,lister.s01@example.org,S01,lister
+U02,Grace Lindqvist,approver.s01@example.org,S01,approver
+U03,Daniel Okafor,lister.s02@example.org,S02,lister
+U04,Omar Haddad,approver.s02@example.org,S02,approver
+U05,Priya Raman,lister.s03@example.org,S03,lister
+U06,Nina Petrova,approver.s03@example.org,S03,approver
+U07,Tom Whitfield,lister.s04@example.org,S04,lister
+U08,Caleb Foster,approver.s04@example.org,S04,approver
+U09,Lena Novak,lister.s05@example.org,S05,lister
+U10,Yuki Tanaka,approver.s05@example.org,S05,approver
+U11,Marcus Bell,lister.s06@example.org,S06,lister
+U12,Rosa Delgado,approver.s06@example.org,S06,approver
+U13,Aisha Karim,lister.s07@example.org,S07,lister
+U14,Ethan Brooks,approver.s07@example.org,S07,approver
+U15,Ben Hartley,lister.s08@example.org,S08,lister
+U16,Hannah Weiss,approver.s08@example.org,S08,approver
+U17,Sofia Marino,lister.s09@example.org,S09,lister
+U18,Kofi Mensah,approver.s09@example.org,S09,approver
+U19,Jonah Reyes,lister.s10@example.org,S10,lister
+U20,Isla Murray,approver.s10@example.org,S10,approver
+U21,Alex Morgan,admin@example.org,,admin
