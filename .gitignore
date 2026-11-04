@@ -1,0 +1,3 @@
+security/test_files/huge.jpg
+__pycache__/
+.pytest_cache/
