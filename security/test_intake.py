@@ -70,4 +70,11 @@ def test_pixel_bomb_is_rejected():
     assert len(data) < 5 * 1024 * 1024
     with pytest.raises(ValueError, match="dimensions too large"):
         validate_upload(data)
-        
+
+# --- Hidden payload test: code tacked onto a real photo ---
+def test_hidden_payload_is_removed():
+    data = read("hidden_payload.jpg")
+    assert b"HIDDEN-PAYLOAD-TEST" in data
+    img = validate_upload(data)
+    clean = strip_metadata(img)
+    assert b"HIDDEN-PAYLOAD-TEST" not in clean

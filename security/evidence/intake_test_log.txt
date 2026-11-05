@@ -1,17 +1,22 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/python/3.14.2/bin/python3
 cachedir: .pytest_cache
-rootdir: /workspaces/resourcewise-04-submission/security
+rootdir: /workspaces/resourcewise/security
 plugins: platformdirs-4.14.0, anyio-4.15.1
-collecting ... collected 8 items
+collecting ... collected 13 items
 
-test_intake.py::test_fake_image_is_rejected PASSED                       [ 12%]
-test_intake.py::test_huge_file_is_rejected PASSED                        [ 25%]
-test_intake.py::test_real_jpg_is_accepted PASSED                         [ 37%]
-test_intake.py::test_real_png_is_accepted PASSED                         [ 50%]
-test_intake.py::test_gps_is_removed PASSED                               [ 62%]
-test_intake.py::test_person_is_rejected PASSED                           [ 75%]
-test_intake.py::test_no_person_is_accepted PASSED                        [ 87%]
-test_intake.py::test_ai_failure_is_held PASSED                           [100%]
+test_intake.py::test_fake_image_is_rejected PASSED                       [  7%]
+test_intake.py::test_huge_file_is_rejected PASSED                        [ 15%]
+test_intake.py::test_real_jpg_is_accepted PASSED                         [ 23%]
+test_intake.py::test_real_png_is_accepted PASSED                         [ 30%]
+test_intake.py::test_gps_is_removed PASSED                               [ 38%]
+test_intake.py::test_person_is_rejected PASSED                           [ 46%]
+test_intake.py::test_no_person_is_accepted PASSED                        [ 53%]
+test_intake.py::test_ai_failure_is_held PASSED                           [ 61%]
+test_intake.py::test_fingerprint_is_consistent PASSED                    [ 69%]
+test_intake.py::test_fingerprint_detects_tampering PASSED                [ 76%]
+test_intake.py::test_fingerprint_is_sha256_format PASSED                 [ 84%]
+test_intake.py::test_pixel_bomb_is_rejected PASSED                       [ 92%]
+test_intake.py::test_hidden_payload_is_removed PASSED                    [100%]
 
-============================== 8 passed in 0.10s ===============================
+============================== 13 passed in 0.10s ==============================
