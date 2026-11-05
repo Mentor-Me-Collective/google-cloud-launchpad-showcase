@@ -1,4 +1,3 @@
-Xoliswa-app
 .env
 .venv/
 __pycache__/
@@ -9,4 +8,3 @@ __pycache__/
 .pytest_cache/
 .venv/
 .env
-darrylynn-security
