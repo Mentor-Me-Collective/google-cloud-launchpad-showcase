@@ -1,0 +1,73 @@
+import io
+import pytest
+from PIL import Image
+from photo_intake import validate_upload, strip_metadata, check_people, photo_fingerprint
+
+
+def read(name):
+    with open(f"test_files/{name}", "rb") as f:
+        return f.read()
+
+
+# --- T8 tests: block fake or oversized files ---
+def test_fake_image_is_rejected():
+    with pytest.raises(ValueError):
+        validate_upload(read("fake.jpg"))
+
+def test_huge_file_is_rejected():
+    with pytest.raises(ValueError):
+        validate_upload(read("huge.jpg"))
+
+def test_real_jpg_is_accepted():
+    img = validate_upload(read("supplies.jpg"))
+    assert img.format == "JPEG"
+
+def test_real_png_is_accepted():
+    img = validate_upload(read("pencil.png"))
+    assert img.format == "PNG"
+
+
+# --- T5 test: remove GPS and hidden data ---
+def test_gps_is_removed():
+    img = validate_upload(read("gps_test.jpg"))
+    clean = strip_metadata(img)
+    with open("test_files/cleaned.jpg", "wb") as f:
+        f.write(clean)
+    assert len(Image.open(io.BytesIO(clean)).getexif()) == 0
+
+
+# --- T3 tests: reject photos with people (fake AI for now) ---
+def test_person_is_rejected():
+    assert check_people(b"x", lambda b: True) == "REJECT"
+
+def test_no_person_is_accepted():
+    assert check_people(b"x", lambda b: False) == "ACCEPT"
+
+def test_ai_failure_is_held():
+    def broken_ai(b):
+        raise RuntimeError("AI is down")
+    assert check_people(b"x", broken_ai) == "HOLD_FOR_REVIEW"
+
+
+# --- Fingerprint tests: SHA-256 for the evidence chain ---
+def test_fingerprint_is_consistent():
+    clean = strip_metadata(validate_upload(read("supplies.jpg")))
+    assert photo_fingerprint(clean) == photo_fingerprint(clean)
+
+def test_fingerprint_detects_tampering():
+    clean = strip_metadata(validate_upload(read("supplies.jpg")))
+    tampered = clean[:-1] + bytes([clean[-1] ^ 1])
+    assert photo_fingerprint(clean) != photo_fingerprint(tampered)
+
+def test_fingerprint_is_sha256_format():
+    clean = strip_metadata(validate_upload(read("supplies.jpg")))
+    assert len(photo_fingerprint(clean)) == 64
+
+
+# --- Pixel bomb test: tiny file, huge image ---
+def test_pixel_bomb_is_rejected():
+    data = read("pixel_bomb.png")
+    assert len(data) < 5 * 1024 * 1024
+    with pytest.raises(ValueError, match="dimensions too large"):
+        validate_upload(data)
+        
