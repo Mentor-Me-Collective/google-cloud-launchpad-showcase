@@ -1,6 +1,6 @@
 # ResourceWise
 
-A supply exchange for a group of schools. Schools list surplus supplies, post what they're short of, and pass items along, with both schools signing off on every handoff.
+A supply exchange for a group of schools. Schools list surplus supplies, post what they need, and pass items along, with both schools signing off on every handoff.
 
 Built for the MMC BUILD capstone. UN Sustainable Development Goal 4: Quality Education.
 
