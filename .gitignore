@@ -1,5 +1,5 @@
-security/test_files/huge.jpg
-__pycache__/
-.pytest_cache/
-.venv/
-.env
+env
+   .venv/
+   __pycache__/
+   .pytest_cache/
+   security/test_files/huge.jpg
