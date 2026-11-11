@@ -49,11 +49,14 @@ def evaluate_matching(key_rows, preds):
     """key_rows: rows of answer_key_needs.csv. preds: dict need_id -> ranked item ids."""
     hits = {"top1": 0, "top3": 0, "n": 0}
     by_type = {}
-    no_match_n = false_matches = 0
+    no_match_n = false_matches = missing_none = 0
     for row in key_rows:
         ranked = [r for r in preds.get(row["need_id"], []) if r][:3]
         mt, expected = row["match_type"], row["expected_item_id"]
         if mt == "none":
+            if row["need_id"] not in preds:
+                missing_none += 1  # never run: must not count as a correct "no match"
+                continue
             no_match_n += 1
             if ranked:  # the agent forced a match that should not exist
                 false_matches += 1
@@ -75,6 +78,7 @@ def evaluate_matching(key_rows, preds):
         "by_match_type": {mt: {"n": b["n"], "top1": b["top1"] / b["n"], "top3": b["top3"] / b["n"]}
                           for mt, b in by_type.items()},
         "n_no_match": no_match_n,
+        "n_missing_no_match": missing_none,
         "false_match_rate": false_matches / no_match_n if no_match_n else 0.0,
     }
 
@@ -119,6 +123,9 @@ def print_report(cat, match):
         print(f"    {mt}: top-1 {b['top1']:.0%}, top-3 {b['top3']:.0%} (n={b['n']})")
     print(_check("false-match rate on no-match needs", match["false_match_rate"],
                  TARGETS["false_match_rate"], higher_is_better=False))
+    if match["n_missing_no_match"]:
+        print(f"  WARNING: {match['n_missing_no_match']} no-match needs have no prediction row "
+              "and were left out of the rate. Run the AI on them too.")
 
 
 def main(argv=None):
@@ -126,6 +133,9 @@ def main(argv=None):
     ap.add_argument("--seed-dir", default=str(ROOT / "data" / "seed"))
     ap.add_argument("--cat-preds")
     ap.add_argument("--match-preds")
+    ap.add_argument("--subset", choices=["all", "eval", "dev"], default="all",
+                    help="eval = held-out (eval_only) items and needs only; dev = the rest")
+    ap.add_argument("--no-extra", action="store_true", help="skip the 20 extra no-match needs")
     ap.add_argument("--demo", action="store_true", help="score the keyword baseline")
     ap.add_argument("--out", help="also write the full report as JSON")
     args = ap.parse_args(argv)
@@ -134,6 +144,9 @@ def main(argv=None):
     items, needs = read_csv(seed / "items.csv"), read_csv(seed / "needs.csv")
     truth = {r["item_id"]: r["true_category"] for r in read_csv(seed / "answer_key_items.csv")}
     key = read_csv(seed / "answer_key_needs.csv")
+    if not args.no_extra and (seed / "needs_extra.csv").exists():
+        needs += read_csv(seed / "needs_extra.csv")
+        key += read_csv(seed / "answer_key_needs_extra.csv")
 
     if args.demo:
         cat_preds, match_preds = baseline_predictions(items, needs)
@@ -144,6 +157,16 @@ def main(argv=None):
                        for r in read_csv(args.match_preds)}
     else:
         ap.error("give --cat-preds and --match-preds, or use --demo")
+
+    def keep(flag):
+        return args.subset == "all" or (flag == "true") == (args.subset == "eval")
+
+    item_flag = {i["item_id"]: i.get("eval_only") for i in items}
+    need_flag = {n["need_id"]: n.get("eval_only") for n in needs}
+    truth = {k: v for k, v in truth.items() if keep(item_flag.get(k))}
+    key = [k for k in key if keep(need_flag.get(k["need_id"]))]
+    if args.subset != "all":
+        print(f"(subset: {args.subset})\n")
 
     cat, match = evaluate_categories(truth, cat_preds), evaluate_matching(key, match_preds)
     print_report(cat, match)

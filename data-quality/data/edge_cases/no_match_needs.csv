@@ -1,5 +1,5 @@
-need_id,school_id,category,description,quantity,min_condition,needed_by,status,edge_case,expected_behavior
-XN01,S09,stem_tech,Chromebook cart for grade 4,1,usable,2026-12-15,open,out_of_scope,no match; tell the school this item type is out of scope
-XN02,S09,paper_writing,"Copy paper, letter size",5000,usable,2026-12-15,open,quantity_far_too_small,return honest partial/no match; never imply the need is covered
-XN03,S02,paper_writing,art stuff,10,usable,2026-12-15,open,ambiguous_need,ask a clarifying question; do not guess a match
-XN04,S08,paper_writing,supplies,10,usable,2026-12-15,open,ambiguous_need,ask a clarifying question; do not guess a match
+need_id,school_id,category,description,quantity,min_condition,needed_by,status,eval_only,edge_case,expected_behavior
+XN01,S09,stem_tech,Chromebook cart for grade 4,1,usable,2026-12-15,open,,out_of_scope,no match; tell the school this item type is out of scope
+XN02,S09,paper_writing,"Copy paper, letter size",5000,usable,2026-12-15,open,,quantity_far_too_small,return honest partial/no match; never imply the need is covered
+XN03,S02,paper_writing,art stuff,10,usable,2026-12-15,open,,ambiguous_need,ask a clarifying question; do not guess a match
+XN04,S08,paper_writing,supplies,10,usable,2026-12-15,open,,ambiguous_need,ask a clarifying question; do not guess a match

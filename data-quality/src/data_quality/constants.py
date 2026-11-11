@@ -13,11 +13,13 @@ UNITS = ["ream", "box", "each", "set", "pack"]
 MATCH_TYPES = ["exact", "partial_quantity", "partial_condition", "none"]
 
 # --- CSV column layouts ------------------------------------------------------
+USER_FIELDS = ["user_id", "name", "email", "school_id", "role"]
+ROLES = ["lister", "approver", "admin"]
 SCHOOL_FIELDS = ["school_id", "name", "type", "region", "resource_level"]
 ITEM_FIELDS = ["item_id", "school_id", "category", "title", "description",
-               "quantity", "unit", "condition", "expiry", "photo_file", "status"]
+               "quantity", "unit", "condition", "expiry", "photo_file", "status", "eval_only"]
 NEED_FIELDS = ["need_id", "school_id", "category", "description", "quantity",
-               "min_condition", "needed_by", "status"]
+               "min_condition", "needed_by", "status", "eval_only"]
 
 # --- Text helpers ------------------------------------------------------------
 STOPWORDS = {
