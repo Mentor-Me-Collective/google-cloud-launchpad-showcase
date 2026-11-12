@@ -106,3 +106,10 @@ def test_log_holds_only_needed_fields(tmp_path):
     process_upload(read("gps_test.jpg"), lambda b: False, log)
     entry = read_log(log)[-1]
     assert set(entry) == {"ts", "check", "decision", "reason", "fingerprint"}
+# --- Hidden payload test: code tacked onto a real photo ---
+def test_hidden_payload_is_removed():
+    data = read("hidden_payload.jpg")
+    assert b"HIDDEN-PAYLOAD-TEST" in data
+    img = validate_upload(data)
+    clean = strip_metadata(img)
+    assert b"HIDDEN-PAYLOAD-TEST" not in clean

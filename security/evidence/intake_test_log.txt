@@ -1,25 +1,26 @@
 ============================= test session starts ==============================
-platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/python/3.14.2/bin/python3
+platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- /workspaces/resourcewise/.venv/bin/python
 cachedir: .pytest_cache
 rootdir: /workspaces/resourcewise/security
-plugins: platformdirs-4.14.0, anyio-4.15.1
-collecting ... collected 16 items
+plugins: anyio-4.16.0
+collecting ... collected 17 items
 
-test_intake.py::test_fake_image_is_rejected PASSED                       [  6%]
-test_intake.py::test_huge_file_is_rejected PASSED                        [ 12%]
-test_intake.py::test_real_jpg_is_accepted PASSED                         [ 18%]
-test_intake.py::test_real_png_is_accepted PASSED                         [ 25%]
-test_intake.py::test_gps_is_removed PASSED                               [ 31%]
-test_intake.py::test_person_is_rejected PASSED                           [ 37%]
-test_intake.py::test_no_person_is_accepted PASSED                        [ 43%]
-test_intake.py::test_ai_failure_is_held PASSED                           [ 50%]
-test_intake.py::test_fingerprint_is_consistent PASSED                    [ 56%]
-test_intake.py::test_fingerprint_detects_tampering PASSED                [ 62%]
-test_intake.py::test_fingerprint_is_sha256_format PASSED                 [ 68%]
-test_intake.py::test_pixel_bomb_is_rejected PASSED                       [ 75%]
-test_intake.py::test_log_records_rejection PASSED                        [ 81%]
-test_intake.py::test_log_records_acceptance_with_fingerprint PASSED      [ 87%]
-test_intake.py::test_log_records_hold_when_ai_fails PASSED               [ 93%]
-test_intake.py::test_log_holds_only_needed_fields PASSED                 [100%]
+test_intake.py::test_fake_image_is_rejected PASSED                       [  5%]
+test_intake.py::test_huge_file_is_rejected PASSED                        [ 11%]
+test_intake.py::test_real_jpg_is_accepted PASSED                         [ 17%]
+test_intake.py::test_real_png_is_accepted PASSED                         [ 23%]
+test_intake.py::test_gps_is_removed PASSED                               [ 29%]
+test_intake.py::test_person_is_rejected PASSED                           [ 35%]
+test_intake.py::test_no_person_is_accepted PASSED                        [ 41%]
+test_intake.py::test_ai_failure_is_held PASSED                           [ 47%]
+test_intake.py::test_fingerprint_is_consistent PASSED                    [ 52%]
+test_intake.py::test_fingerprint_detects_tampering PASSED                [ 58%]
+test_intake.py::test_fingerprint_is_sha256_format PASSED                 [ 64%]
+test_intake.py::test_pixel_bomb_is_rejected PASSED                       [ 70%]
+test_intake.py::test_log_records_rejection PASSED                        [ 76%]
+test_intake.py::test_log_records_acceptance_with_fingerprint PASSED      [ 82%]
+test_intake.py::test_log_records_hold_when_ai_fails PASSED               [ 88%]
+test_intake.py::test_log_holds_only_needed_fields PASSED                 [ 94%]
+test_intake.py::test_hidden_payload_is_removed PASSED                    [100%]
 
-============================== 16 passed in 0.14s ==============================
+============================== 17 passed in 0.14s ==============================
