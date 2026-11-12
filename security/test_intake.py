@@ -1,7 +1,8 @@
+import json
 import io
 import pytest
 from PIL import Image
-from photo_intake import validate_upload, strip_metadata, check_people, photo_fingerprint
+from photo_intake import validate_upload, strip_metadata, check_people, photo_fingerprint, process_upload
 
 
 def read(name):
@@ -70,4 +71,38 @@ def test_pixel_bomb_is_rejected():
     assert len(data) < 5 * 1024 * 1024
     with pytest.raises(ValueError, match="dimensions too large"):
         validate_upload(data)
-        
+
+# --- Decision log tests ---
+def read_log(path):
+    with open(path) as f:
+        return [json.loads(line) for line in f]
+
+def test_log_records_rejection(tmp_path):
+    log = tmp_path / "decisions.log"
+    decision, fp = process_upload(read("fake.jpg"), lambda b: False, log)
+    entry = read_log(log)[-1]
+    assert decision == "REJECT" and fp is None
+    assert entry["check"] == "T8"
+    assert entry["reason"] == "rejected: not a real image"
+
+def test_log_records_acceptance_with_fingerprint(tmp_path):
+    log = tmp_path / "decisions.log"
+    decision, fp = process_upload(read("supplies.jpg"), lambda b: False, log)
+    entry = read_log(log)[-1]
+    assert decision == "ACCEPT"
+    assert entry["fingerprint"] == fp and len(fp) == 64
+
+def test_log_records_hold_when_ai_fails(tmp_path):
+    def broken_ai(b):
+        raise RuntimeError("AI is down")
+    log = tmp_path / "decisions.log"
+    decision, fp = process_upload(read("supplies.jpg"), broken_ai, log)
+    entry = read_log(log)[-1]
+    assert decision == "HOLD_FOR_REVIEW"
+    assert entry["reason"] == "AI check failed"
+
+def test_log_holds_only_needed_fields(tmp_path):
+    log = tmp_path / "decisions.log"
+    process_upload(read("gps_test.jpg"), lambda b: False, log)
+    entry = read_log(log)[-1]
+    assert set(entry) == {"ts", "check", "decision", "reason", "fingerprint"}
