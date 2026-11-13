@@ -1,7 +1,7 @@
 -- ResourceWise seed data (fictional). Run AFTER resourcewise_supabase.sql, in the SQL Editor, whole file at once.
 -- Order matters: schools first, then items and needs. link_profiles.sql needs schools to exist, so run this BEFORE it.
 begin;
-select set_config('rw.internal','on',true);  -- lets the seed bypass the app-only rules, for this transaction only
+select public.internal_begin();  -- lets the seed bypass the app-only rules, for this transaction only
 
 insert into public.schools(school_id,name,type,region,resource_level) values
 ('S01','Maple Grove Elementary','elementary','north','mid'),
@@ -129,7 +129,7 @@ insert into public.needs(need_id,school_id,category,description,quantity,min_con
 ('N49','S04','paper_writing','Cardstock, neon colors',5,'usable','2026-11-20','open'),
 ('N50','S09','books_learning','Read-aloud puppet sets',40,'usable','2026-12-13','open');
 
-select set_config('rw.internal','',true);
+select public.internal_end();
 select public.reset_id_sequences();
 commit;
 

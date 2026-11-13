@@ -18,7 +18,9 @@ The `supabase/` folder in the repo holds three files, run in this order in Supab
 2. `supabase/seed_data.sql`: 10 schools, 60 items, 50 needs (same values and ids as `seed.ts`). It also runs `reset_id_sequences()`.
 3. `supabase/link_profiles.sql`: links the 20 sign-ins to their school and role. Create the sign-ins first (Authentication > Users).
 
-The project was already set up this way on 12 Nov 2026, so the steps below only matter for a fresh project.
+4. `supabase/002_harden_internal_flag.sql`: only for a project that was created from the FIRST version of `resourcewise_supabase.sql`. It replaces the plain `rw.internal` switch with a secret token that API users cannot read or set. A project created from the current `resourcewise_supabase.sql` already has it, so skip this file.
+
+The first ResourceWise project was set up on 12 Nov 2026 from the first version, so it needs file 4. A fresh project does not.
 
 Tables (names match `src/features/exchange/types/exchange.ts`): `schools`, `profiles` (one lister + one approver per school), `items`, `needs`, `claims`, `events`.
 
@@ -81,5 +83,5 @@ Use two schools (A and B) with their lister and approver.
 
 ## Gotchas
 - Seed rows have no `listed_by`, and their log entries have no actor name. That is expected.
-- Do not set `rw.internal` from anywhere outside the SQL functions.
+- Never set `rw.internal` yourself. The guards trust it only when it equals a secret token in `private.rw_secret`, which only `internal_begin()` can set and no API role can call. Internal helpers (`log_event`, `sync_need`, `internal_*`) must stay unexecutable by `anon` and `authenticated`.
 - If a new table is added, enable RLS on it before adding data.
