@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+import json
 import hashlib
 import io
 from PIL import Image, ImageOps
@@ -50,3 +52,35 @@ def check_people(image_bytes, detect_person):
 # Fingerprint: SHA-256 hash of the cleaned photo for the evidence chain
 def photo_fingerprint(clean_bytes):
     return hashlib.sha256(clean_bytes).hexdigest()
+
+# Decision log: one JSON line per decision, for security monitoring
+LOG_PATH = "security_decisions.log"
+
+def log_decision(check, decision, reason, fingerprint=None, log_path=LOG_PATH):
+    entry = {
+        "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "check": check,
+        "decision": decision,
+        "reason": reason,
+        "fingerprint": fingerprint,
+    }
+    with open(log_path, "a") as f:
+        f.write(json.dumps(entry, sort_keys=True) + "\n")
+    return entry 
+
+# Full intake pipeline: every check in order, every decision logged
+def process_upload(data, detect_person, log_path=LOG_PATH):
+    try:
+        img = validate_upload(data)
+    except ValueError as e:
+        log_decision("T8", "REJECT", str(e), log_path=log_path)
+        return "REJECT", None
+    clean = strip_metadata(img)
+    result = check_people(clean, detect_person)
+    if result != "ACCEPT":
+        reason = "person detected" if result == "REJECT" else "AI check failed"
+        log_decision("T3", result, reason, log_path=log_path)
+        return result, None
+    fp = photo_fingerprint(clean)
+    log_decision("ALL", "ACCEPT", "passed all checks", fp, log_path=log_path)
+    return "ACCEPT", fp
