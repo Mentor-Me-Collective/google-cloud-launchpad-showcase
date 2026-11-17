@@ -4,7 +4,7 @@ import io
 import pytest
 from PIL import Image
 
-from nvidia_person import detect_person, MAX_SIDE
+from nvidia_person import detect_person, parse_answer, MAX_SIDE
 from photo_intake import check_people, strip_metadata, validate_upload
 
 
@@ -79,3 +79,32 @@ def test_key_only_in_header_and_image_shrunk(env):
     url = seen["body"]["messages"][0]["content"][1]["image_url"]["url"]
     sent = Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1])))
     assert max(sent.size) <= MAX_SIDE
+
+
+# --- Thinking-model answers ---
+def test_think_block_then_no():
+    assert parse_answer("<think>I see pencils and paper, no people.</think>\nNO") is False
+
+
+def test_think_block_then_yes():
+    assert parse_answer("<think>A hand is holding a ruler.</think> Yes.") is True
+
+
+def test_unfinished_think_is_held():
+    with pytest.raises(ValueError):
+        parse_answer("<think>The image shows a desk with")
+
+
+def test_answer_buried_in_sentence_is_held():
+    with pytest.raises(ValueError):
+        parse_answer("The image shows pencils. NO")
+
+
+def test_two_answers_is_held():
+    with pytest.raises(ValueError):
+        parse_answer("<think>a</think> NO <think>b</think> YES")
+
+
+def test_empty_answer_is_held():
+    with pytest.raises(ValueError):
+        parse_answer(None)
