@@ -96,6 +96,8 @@ def detect_person(image_bytes, post=requests.post, timeout=20):
         "max_tokens": max_tokens,
         "temperature": 0,
     }
+    if os.environ.get("NVIDIA_ENABLE_THINKING", "").lower() == "false":
+        body["chat_template_kwargs"] = {"enable_thinking": False}
     resp = post(NVIDIA_URL,
                 headers={"Authorization": f"Bearer {key}", "Accept": "application/json"},
                 json=body, timeout=timeout)

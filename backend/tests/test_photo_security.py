@@ -128,3 +128,36 @@ def test_thinking_answers():
     assert ps.parse_answer("<think>pencils only</think> NO") is False
     with pytest.raises(ValueError):
         ps.parse_answer("The image shows pencils. NO")
+
+
+class OkResponse:
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return {"choices": [{"message": {"content": "NO"}}]}
+
+
+def capture_post(seen):
+    def post(url, headers, json, timeout):
+        seen["body"] = json
+        return OkResponse()
+    return post
+
+
+def test_thinking_off_setting_is_sent(monkeypatch):
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-key-not-real")
+    monkeypatch.setenv("NVIDIA_VISION_MODEL", "test/model")
+    monkeypatch.setenv("NVIDIA_ENABLE_THINKING", "false")
+    seen = {}
+    assert ps.detect_person(jpeg(), post=capture_post(seen)) is False
+    assert seen["body"]["chat_template_kwargs"] == {"enable_thinking": False}
+
+
+def test_thinking_setting_not_sent_by_default(monkeypatch):
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-key-not-real")
+    monkeypatch.setenv("NVIDIA_VISION_MODEL", "test/model")
+    monkeypatch.delenv("NVIDIA_ENABLE_THINKING", raising=False)
+    seen = {}
+    ps.detect_person(jpeg(), post=capture_post(seen))
+    assert "chat_template_kwargs" not in seen["body"]

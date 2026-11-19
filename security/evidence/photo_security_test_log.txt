@@ -1,24 +1,2 @@
-============================= test session starts ==============================
-platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- /workspaces/resourcewise/.venv/bin/python
-cachedir: .pytest_cache
-rootdir: /workspaces/resourcewise/backend
-plugins: anyio-4.16.0
-collecting ... collected 15 items
-
-tests/test_photo_security.py::test_accept_stores_only_clean_photo PASSED [  6%]
-tests/test_photo_security.py::test_fake_file_rejected PASSED             [ 13%]
-tests/test_photo_security.py::test_oversized_rejected PASSED             [ 20%]
-tests/test_photo_security.py::test_pixel_bomb_rejected PASSED            [ 26%]
-tests/test_photo_security.py::test_person_rejected_and_never_stored PASSED [ 33%]
-tests/test_photo_security.py::test_ai_failure_held_privately PASSED      [ 40%]
-tests/test_photo_security.py::test_storage_failure_never_raises PASSED   [ 46%]
-tests/test_photo_security.py::test_hidden_payload_removed PASSED         [ 53%]
-tests/test_photo_security.py::test_bad_item_id_rejected[../../etc] PASSED [ 60%]
-tests/test_photo_security.py::test_bad_item_id_rejected[abc] PASSED      [ 66%]
-tests/test_photo_security.py::test_bad_item_id_rejected[None] PASSED     [ 73%]
-tests/test_photo_security.py::test_bad_item_id_rejected[-1] PASSED       [ 80%]
-tests/test_photo_security.py::test_bad_item_id_rejected[0] PASSED        [ 86%]
-tests/test_photo_security.py::test_log_has_only_safe_fields PASSED       [ 93%]
-tests/test_photo_security.py::test_thinking_answers PASSED               [100%]
-
-============================== 15 passed in 1.94s ==============================
+.................                                                        [100%]
+17 passed in 0.87s
