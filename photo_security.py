@@ -85,7 +85,7 @@ def parse_answer(text):
 def detect_person(image_bytes, post=requests.post, timeout=20):
     key = os.environ["NVIDIA_API_KEY"]
     model = os.environ["NVIDIA_VISION_MODEL"]
-    max_tokens = int(os.environ.get("NVIDIA_MAX_TOKENS", "5"))
+    max_tokens = int(os.environ.get("NVIDIA_MAX_TOKENS", "512"))
     image_b64 = base64.b64encode(shrink(image_bytes)).decode()
     body = {
         "model": model,
@@ -131,6 +131,13 @@ def log_decision(item_id, check, decision, reason, photo_hash=None, out=None):
 
 # Storage: private Cloud Storage bucket
 def store_in_bucket(path, data):
+    local_dir = os.environ.get("PHOTO_LOCAL_DIR")  # local testing only; never set on Cloud Run
+    if local_dir:
+        full = os.path.join(local_dir, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "wb") as f:
+            f.write(data)
+        return path
     from google.cloud import storage
     blob = storage.Client().bucket(os.environ["PHOTO_BUCKET"]).blob(path)
     if not blob.exists():
