@@ -1,0 +1,50 @@
+item_id,photo_file,source_url,photographer,license,source_type,held_out
+I002,I002.jpg,https://www.pexels.com/photo/spiral-notebook-on-gray-textile-3650937/,Castorly Stock,Pexels License,stock_photo,true
+I004,I004.jpg,https://www.pexels.com/photo/4-pencils-on-white-surface-4853177/,Nothing Ahead,Pexels License,stock_photo,false
+I005,I005.jpg,https://www.pexels.com/photo/close-up-of-colour-coordinated-pencils-in-a-row-9282312/,Lucas George Wendt,Pexels License,stock_photo,true
+I006,I006.jpg,https://unsplash.com/photos/a-cup-filled-with-colorful-markers-on-top-of-a-wooden-table-UlixmaVMlnw,Jason Leung,Unsplash License,stock_photo,false
+I010,I010.jpg,https://www.pexels.com/photo/colored-papers-on-white-background-14544157/,Engin Akyurt,Pexels License,stock_photo,true
+I011,I011.jpg,https://www.pexels.com/photo/white-ruled-paper-lot-on-brown-wooden-surface-268351/,Pixabay,Pexels License,stock_photo,true
+I014,I014.jpg,https://www.pexels.com/photo/vibrant-pencil-and-sharpener-on-white-background-34566161/,Aryan,Pexels License,stock_photo,false
+I015,I015.jpg,https://www.pexels.com/photo/rectangular-erasers-with-different-colors-5705986/,kaboompics,Pexels License,stock_photo,true
+I018,I018.jpg,https://unsplash.com/photos/a-group-of-crayons-lined-up-in-a-row-1rcbDFJnLLM,Townsend Walton,Unsplash License,stock_photo,false
+I019,I019.jpg,https://www.pexels.com/photo/corner-of-meeting-room-in-office-18306897/,Michael Pointner,Pexels License,stock_photo,false
+I020,I020.jpg,https://www.pexels.com/photo/blank-sheet-of-notebook-with-lines-18368498/,Heather Green,Pexels License,stock_photo,false
+I021,I021.jpg,https://unsplash.com/photos/a-book-on-a-table-FtfTEBj_yUo,Volkan Buyukvardar,Unsplash License,stock_photo,true
+I022,I022.jpg,https://unsplash.com/photos/an-old-book-sitting-on-top-of-a-table-ls8MOmHE6pU,Worshae,Unsplash License,stock_photo,false
+I023,I023.jpg,https://www.pexels.com/photo/stack-of-books-on-wooden-stool-4219041/,kaboompics,Pexels License,stock_photo,false
+I024,I024.jpg,https://unsplash.com/photos/shallow-focus-photography-of-books-lUaaKCUANVI,Kimberly Farmer,Unsplash License,stock_photo,true
+I025,I025.jpg,https://www.pexels.com/photo/map-on-a-book-13637878/,Arturo A,Pexels License,stock_photo,false
+I026,I026.jpg,https://www.pexels.com/photo/count-by-2-s-book-8363011/,RDNE Stock project,Pexels License,stock_photo,false
+I027,I027.jpg,,Ramya Kota,Own work,own_photo,false
+I028,I028.jpg,https://www.pexels.com/photo/colorful-wooden-blocks-on-marble-surface-34817526/,Magda Ehlers,Pexels License,stock_photo,false
+I029,I029.jpg,https://www.pexels.com/photo/close-up-shot-of-colorful-shapes-on-the-white-table-8923956/,Mikhail Nilov,Pexels License,stock_photo,false
+I030,I030.jpg,https://unsplash.com/photos/stack-of-books-on-white-surface-yp5xbd60KPw,Pratiksha Mohanty,Unsplash License,stock_photo,true
+I031,I031.jpg,https://www.pexels.com/photo/notebooks-on-the-table-8423360/,Pavel Danilyuk,Pexels License,stock_photo,false
+I032,I032.jpg,https://www.pexels.com/photo/black-book-on-white-textile-13720518/,Arturo A,Pexels License,stock_photo,false
+I033,I033.jpg,https://www.pexels.com/photo/puzzle-on-the-floor-7296382/,Karola G (Kaboompics),Pexels License,stock_photo,false
+I034,I034.jpg,https://www.pexels.com/photo/a-chart-posted-on-the-blue-wall-8499570/,RDNE Stock project,Pexels License,stock_photo,true
+I035,I035.jpg,https://unsplash.com/photos/a-large-group-of-colorful-legos-sitting-on-top-of-each-other-MpgrME9lk88,Christian Boragine,Unsplash License,stock_photo,true
+I036,I036.jpg,https://www.pexels.com/photo/black-journal-on-white-surface-7956724/,Eva Bronzini,Pexels License,stock_photo,true
+I037,I037.jpg,https://www.pexels.com/photo/open-book-on-rainy-day-by-the-window-36949928/,Fidan Nazim qizi,Pexels License,stock_photo,false
+I038,I038.jpg,https://www.pexels.com/photo/puzzle-on-a-wooden-floor-7296376/,kaboompics,Pexels License,stock_photo,false
+I039,I039.jpg,https://www.pexels.com/photo/colorful-miniature-globe-on-outdoor-table-35632558/,Nothing Ahead,Pexels License,stock_photo,false
+I040,I040.jpg,https://www.pexels.com/photo/school-utensils-flatlay-5088026/,Olia Danilevich,Pexels License,stock_photo,false
+I041,I041.jpg,https://unsplash.com/photos/a-calculator-sitting-on-top-of-a-wooden-table-G88-GZ0tTdQ,Alexey Demidov,Unsplash License,stock_photo,true
+I042,I042.jpg,https://www.pexels.com/photo/microscopes-on-the-floor-15290006/,Vladimir Srajber,Pexels License,stock_photo,false
+I043,I043.jpg,https://www.pexels.com/photo/ruler-on-yellow-surface-7718657/,MART PRODUCTION,Pexels License,stock_photo,false
+I044,I044.jpg,https://www.pexels.com/photo/close-up-photo-of-yellow-tape-measure-3143082/,Marta Longas,Pexels License,stock_photo,false
+I045,I045.jpg,https://unsplash.com/photos/a-pair-of-headphones-sitting-on-top-of-a-table-ZpfsBb16Fxc,taichi nakamura,Unsplash License,stock_photo,false
+I046,I046.jpg,https://www.pexels.com/photo/close-up-photo-of-cable-3921695/,ready made,Pexels License,stock_photo,true
+I047,I047.jpg,https://www.pexels.com/photo/clear-glass-bottle-on-white-table-7722928/,Tara Winstead,Pexels License,stock_photo,false
+I048,I048.jpg,https://www.pexels.com/photo/close-up-photo-of-magnifying-glass-on-blue-surface-4144768/,Markus Winkler,Pexels License,stock_photo,false
+I049,I049.jpg,https://www.pexels.com/photo/close-up-shot-of-thermometer-4022334/,Jessica Lewis,Pexels License,stock_photo,false
+I050,I050.jpg,https://unsplash.com/photos/a-large-metal-object-sitting-on-top-of-a-wooden-table-UptDrWmASK0,Eric Prouzet,Unsplash License,stock_photo,false
+I052,I052.jpg,https://www.pexels.com/photo/creased-sticky-notes-pinned-to-a-magnetic-board-6991805/,DS stories,Pexels License,stock_photo,true
+I054,I054.jpg,https://www.pexels.com/photo/safety-glasses-on-a-blue-background-8352127/,Yasser Hernandez,Pexels License,stock_photo,true
+I055,I055.jpg,https://unsplash.com/photos/silver-pocket-watch-at-10-00-QW-f6s9nFIs,Tsvetoslav Hristov,Unsplash License,stock_photo,false
+I056,I056.jpg,https://www.pexels.com/photo/flat-lay-of-electronic-gadgets-on-yellow-background-35686435/,Tanha Tamanna Syed,Pexels License,stock_photo,false
+I057,I057.jpg,https://www.pexels.com/photo/assorted-rocks-on-the-table-8471928/,MART PRODUCTION,Pexels License,stock_photo,false
+I058,I058.jpg,https://www.pexels.com/photo/clear-glass-measuring-cups-on-white-table-7722931/,Tara Winstead,Pexels License,stock_photo,true
+I059,I059.jpg,https://www.pexels.com/photo/many-chargers-are-connected-to-an-electrical-outlet-on-a-white-background-16886334/,Саllia,Pexels License,stock_photo,false
+I060,I060.jpg,https://unsplash.com/photos/a-white-computer-mouse-on-a-wooden-surface-CeNdJ8Oy4J0,dou buhiu,Unsplash License,stock_photo,false
