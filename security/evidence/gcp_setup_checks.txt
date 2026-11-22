@@ -1,0 +1,8 @@
+ResourceWise Google Cloud security checks (project resourcewise-514620, us-central1, 2026-11-19, run from Cloud Shell)
+1. NVIDIA key in Secret Manager: nvidia-api-key, readable only by resourcewise-run (roles/secretmanager.secretAccessor, this secret only)
+2. Photo bucket gs://resourcewise-514620-photos: public access prevention + uniform access; app has objectCreator + objectViewer only (no delete)
+   Anonymous fetch test result: Anonymous access: HTTP 403
+3. NVIDIA from Google Cloud with key from Secret Manager, model nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, thinking off
+   Result: NVIDIA from Google Cloud: HTTP 200
+4. App-only key: nvidia-api-key version 2 = dedicated app key (tested HTTP 200 from Google Cloud); version 1 (personal key) disabled. Date: 2026-11-20
+4. App-only key: nvidia-api-key v2 = dedicated app key (HTTP 200 from Google Cloud); v1 (personal key) disabled. 2026-11-20
