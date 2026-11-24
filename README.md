@@ -4,7 +4,7 @@ A supply exchange for a group of schools. Schools list surplus supplies, post wh
 
 Built for the MMC BUILD capstone. UN Sustainable Development Goal 4: Quality Education.
 
-> **Status (Nov 18, 2026):** in active development. Everything in this repo uses fictional schools, people and supplies. No real student data, staff data or photos of people.
+> **Status (Nov 24, 2026):** final week of BUILD. Everything in this repo uses fictional schools, people and supplies. No real student data, staff data or photos of people.
 
 ---
 
@@ -16,13 +16,18 @@ Teachers and supply coordinators at a small group of schools (10 fictional schoo
 
 Some schools end the term with boxes of paper, books or lab supplies they won't use, while a school nearby is short of the same things. Today that sharing, when it happens at all, runs on email and goodwill.
 
+The cost of missing supplies lands on teachers:
+
+- 95% of US public school teachers reported spending their own money on classroom supplies, without reimbursement (National Teacher and Principal Survey, reported by [Chalkbeat, Oct 1, 2024](https://www.chalkbeat.org/2024/10/01/teachers-buying-classroom-supplies-with-their-own-money)).
+- Teachers spent an average of $895 out of pocket in the 2024-25 school year, up 49% from $600 in 2015 (AdoptAClassroom.org survey, reported by [Education Week, Aug 25, 2026](https://www.edweek.org/leadership/see-the-school-supplies-teachers-buy-for-students/2026/08)).
+
 These are working assumptions, not yet tested with teachers:
 
 - **Assumption 1:** surplus goes to waste or into storage because there's no easy way to tell other schools it exists.
 - **Assumption 2:** schools hold back from sharing because there's no record of who gave what to whom.
 - **Assumption 3:** a handoff both schools confirm, with a record that can't be quietly edited, would make schools more willing to share.
 
-TODO: replace with findings once we talk to teachers.
+We have not yet interviewed teachers. Testing these assumptions is our first next step.
 
 ## Solution
 
@@ -41,14 +46,17 @@ ResourceWise covers the whole path from a box in a cupboard to a confirmed hando
 
 ## How it's built
 
+The app talks to Supabase directly for sign-in, listings, needs, claims and handoffs, so the sharing rules are enforced by the database itself. A small Python service on Google Cloud Run handles photo uploads only: it runs the photo checks, stores the cleaned photo in Cloud Storage and saves `photo_ref` and `photo_hash` on the item. The FastAPI prototype backend (`main.py`) is where we first built matching, handoff codes and the hash-chained audit log; it stays in the repo for reference and is not the deployed backend.
+
 | Part | Technology | Status |
 | :--- | :--- | :--- |
-| App screens (sign-in, listings, needs, claims, handoffs) | Web/mobile app built from `docs/newly-handoff.md` | In progress |
+| App screens (sign-in, listings, needs, claims, handoffs) | Web/mobile app on Supabase | In progress |
 | Data, sign-in, school rules, events log | Supabase (Postgres, Auth, row-level security, triggers) | Done |
-| Photo checks and person detection | Python service on Google Cloud Run | Built and tested; deploying |
+| Photo upload service | Python on Google Cloud Run, photos in Cloud Storage | Built and tested; deploying |
 | Category suggestion | NVIDIA model via build.nvidia.com | Built and scored |
-| API keys | Google Secret Manager | Setting up |
-| Secret scanning | gitleaks on every push and pull request | Done |
+| API keys and database connection | Google Secret Manager | Done |
+| Automated checks | GitHub Actions on every pull request, including gitleaks secret scanning | Done |
+| Prototype backend | FastAPI (`main.py`) | Reference only |
 
 ## Google Cloud and NVIDIA
 
@@ -56,8 +64,9 @@ ResourceWise covers the whole path from a box in a cupboard to a confirmed hando
 | :--- | :--- | :--- |
 | **NVIDIA** `nemotron-3-nano-omni-30b-a3b-reasoning` (build.nvidia.com) | **Category suggestion:** suggests paper_writing, books_learning or stem_tech from an item's photo and description. 94.4% on held-out items vs 44.4% for a keyword baseline | `data-quality/src/data_quality/` category script with your own key in `NVIDIA_API_KEY`; score with `accuracy_eval --subset eval` |
 | **NVIDIA** (same model) | **Person detection:** rejects photos with people. Photos are shrunk to 1024px and stripped of location data before sending. Any unclear answer, error or timeout holds the photo for review | `security/nvidia_person.py`; tests in `security/test_nvidia_person.py` run without a real key |
-| **Google Cloud Run** | Hosts the photo-check service | TODO: deploy steps once live |
-| **Google Secret Manager** | Stores the NVIDIA key; only the app's own service account can read it | TODO: setup steps once live |
+| **Google Cloud Run** | Hosts the photo upload service (`POST /items/{item_id}/photo`) | See "Deploy the photo service" below |
+| **Google Cloud Storage** | Stores cleaned photos; held photos go to a private `held/` folder that is auto-deleted after 7 days | Bucket `resourcewise-514620-photos` |
+| **Google Secret Manager** | Stores `nvidia-api-key` and `database-url`; only the app's own service account (`resourcewise-run`) can read them | Secrets are added by the project owner in the console, never in code or chat |
 
 ## Security
 
@@ -97,8 +106,8 @@ All test data lives in [`data-quality/`](data-quality/README.md):
 | Measure | Target | Result |
 | :--- | :--- | :--- |
 | Category accuracy (held-out 18 items) | 90%+ | **94.4%** (keyword baseline 44.4%) |
-| Matching: top-1, top-3 | 80%+, 95%+ | TODO |
-| False matches on no-match needs | under 5% | TODO |
+| Matching: top-1, top-3 | 80%+, 95%+ | Keyword baseline: 100%, 100%. App result: TODO (due Nov 25) |
+| False matches on no-match needs (25 of the 50 needs) | under 5% | Keyword baseline: 20% (5 of 25). App result: TODO (due Nov 25) |
 
 Known weak spot: math manipulatives (pattern blocks, base-ten blocks, fraction tiles) get labeled stem_tech instead of books_learning.
 
@@ -114,7 +123,20 @@ Known weak spot: math manipulatives (pattern blocks, base-ten blocks, fraction t
 
 TODO: final steps once the app screens are merged. The app reads the Supabase **Project URL** and **anon** key from environment settings (names in `docs/newly-handoff.md`). Never put the `service_role` key in the app.
 
-**3. Security tests**
+**3. Deploy the photo service (Google Cloud Run)**
+
+TODO: confirm against the team's final deploy command. The shape is:
+
+```bash
+gcloud run deploy resourcewise-photos --source . --region <region> \
+  --service-account resourcewise-run@resourcewise-514620.iam.gserviceaccount.com \
+  --set-secrets NVIDIA_API_KEY=nvidia-api-key:latest,DATABASE_URL=database-url:latest \
+  --set-env-vars NVIDIA_ENABLE_THINKING=false
+```
+
+`requirements.txt` lists the Python packages and `.gcloudignore` keeps tests, docs and evidence out of the build.
+
+**4. Security tests**
 
 ```bash
 pip install -r requirements.txt
@@ -126,18 +148,25 @@ Never commit `.env` or API keys. `.gitignore` already excludes them.
 
 ## Demo
 
-- Demo video (5 minutes max): TODO (link)
-- Slides (8 max): TODO (link)
-- Summary (3 pages max): TODO (link)
+- Demo video (5 minutes max): TODO (link, set to anyone with the link)
+- Slides (8 slides): [ResourceWise Capstone Deck](https://claude.ai/artifact/424CEk4xfUNSSfwewB9ToE)
+- Written summary (3 pages max): [ResourceWise Written Summary](https://claude.ai/artifact/F2jaXyZHPjYX6Q7E4rcAz7)
+
+## Known limitations
+
+- The photo service connects with a full-access database login. A limited account that can add events but never change them is planned after BUILD.
+- The hash-chained audit log runs in the prototype backend; the live Supabase events log is add-only but not yet hash-chained.
+- Category accuracy was scored on 18 held-out items; a larger and photo-based test is next.
+- Problem assumptions have not yet been tested with teachers.
 
 ## Team and contributions
 
 | Person | Role | Contributions |
 | :--- | :--- | :--- |
-| E.L. Lucas | Team lead, authorization tests, audit proof, UX | Product brief, threat model and team plan, audit chain verification and tamper test, PR reviews, least-privilege cloud setup, Team Hub, README, deck and video |
-| Darrylynn Dean | Security: intake, cloud config, AI safety | Photo intake checks, location stripping, NVIDIA person detection with thinking-model handling, photo fingerprinting, T4 prompt injection plan, gitleaks, OWASP ZAP, Google Cloud deployment |
-| Ramya Kota | Data quality and database | Seed data and answer keys, eval_only holdout and scoring scripts, edge cases and injection strings, Supabase schema, rules and hardening, NVIDIA category suggestion, photos |
-| Xoliswa Sibanyoni | Builder | Prototype backend (listing, matching, claims, handoff codes with lockout, hash-chained audit log), app screens |
+| E.L. Lucas | Team lead, Cloud Cybersecurity | Product brief, threat model and team plan, audit chain verification and tamper test, PR reviews, least-privilege cloud setup, Team Hub, README, deck and video |
+| Darrylynn Dean | Cloud Cybersecurity | Photo intake checks, location stripping, NVIDIA person detection with thinking-model handling, photo fingerprinting, held-photo policy and 7-day auto-delete, rejected-photo evidence, T4 prompt injection plan, gitleaks, OWASP ZAP, deploy files and Google Cloud deployment |
+| Ramya Kota | Cloud Data Analytics | Seed data and answer keys, eval_only holdout and scoring scripts, 49 cleaned and licensed photos, 50-need matching test set, edge cases and injection strings, Supabase schema, rules and hardening, live database checks, photo column lock, NVIDIA category suggestion |
+| Xoliswa Sibanyoni | Data Engineer | Prototype backend (listing, matching, claims, handoff codes with lockout, hash-chained audit log), app screens |
 
 ## Credits
 
