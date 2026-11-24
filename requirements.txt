@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+psycopg[binary]
+python-dotenv
+python-multipart
+pillow
+requests
+google-cloud-storage
