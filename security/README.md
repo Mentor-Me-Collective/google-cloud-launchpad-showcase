@@ -36,3 +36,13 @@ using read-only permissions (least privilege).
 - T7: lock the photo bucket and move the NVIDIA key to Secret Manager (needs cloud access)
 - S1: OWASP ZAP baseline scan (needs staging URL)
 - Connect `check_people` to the NVIDIA vision model (with Xoliswa)
+
+- ## Held photos (HOLD_FOR_REVIEW)
+A photo is held when the person check could not run (for example, the NVIDIA service was down), so it may contain a person.
+
+- **Where:** gs://resourcewise-514620-photos/held/<item_id>/<hash>.jpg. Private; never shown in the app; only the cleaned photo (no GPS or metadata) is stored.
+- **Who reviews:** DD (security lead) during testing and the demo (Nov 23-28); after that, each school's approver once a review screen exists.
+- **How often:** once a day during testing.
+- **What to do:** if a held photo shows a person, delete it right away (`gcloud storage rm gs://resourcewise-514620-photos/held/<item_id>/<hash>.jpg`) and ask the lister to retake it. If it has no person, ask the lister to re-upload so it runs through the check again.
+- **Automatic deletion:** a bucket lifecycle rule deletes everything in held/ after 7 days, so nothing is kept longer even if a review is missed.
+- **The app cannot delete:** its account only has create and read access, so deletions are done by a person with Storage Admin.
