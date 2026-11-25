@@ -6,7 +6,8 @@
 --
 -- How it tells them apart:
 --   App users reach the database through Supabase as the role 'authenticated' (or 'anon').
---   The photo service on Cloud Run connects with the database-url login (postgres).
+--   The photo service on Cloud Run connects with the database-url login (postgres) and sets
+--   rw.internal to the private token in the same transaction, which items_guard requires.
 --   The function is SECURITY INVOKER (the default), so current_user is the caller's role.
 --   Do not add SECURITY DEFINER: inside a definer function current_user is the owner,
 --   and the check below would never fire.
@@ -45,25 +46,34 @@ create trigger items_photo_lock
   for each row execute function public.items_photo_lock();
 
 -- Tests (run each block on its own in the SQL Editor; each rolls back, so nothing changes).
--- Replace <lister uuid> with a real lister's id from public.profiles, and <item id> with
--- an item from that lister's school.
+-- The SQL Editor only shows the last line's result, so read pass/fail by error vs "Success".
+-- Replace <lister uuid> with the item's listed_by value, and <item id> with that item's id:
+--   select item_id, listed_by from public.items where listed_by is not null limit 1;
 --
--- Test 1: an app user cannot change photo_ref. Expected: ERROR "can only be set by the photo service".
+-- Test 1: an app user cannot change photo_ref.
+--   PASS = ERROR "photo_ref and photo_hash can only be set by the photo service". FAIL = "Success".
 --   begin;
 --   set local role authenticated;
 --   set local request.jwt.claims = '{"sub":"<lister uuid>","role":"authenticated"}';
 --   update public.items set photo_ref = 'x' where item_id = '<item id>';
 --   rollback;
 --
--- Test 2: the same user can still edit other fields. Expected: UPDATE 1 (or 0 if RLS hides the row).
+-- Test 2: the same user can still edit other fields.
+--   PASS = "Success". FAIL = any error.
 --   begin;
 --   set local role authenticated;
 --   set local request.jwt.claims = '{"sub":"<lister uuid>","role":"authenticated"}';
 --   update public.items set title = title where item_id = '<item id>';
 --   rollback;
 --
--- Test 3: the photo service can set it. Expected: UPDATE 1.
+-- Test 3: the photo service (postgres + rw.internal token) can set it.
+--   items_guard refuses changes with no sign-in ("sign in first") unless rw.internal holds the token,
+--   so the photo service must set it in the same transaction. This sets it without printing the token.
+--   PASS = "Success". FAIL = "sign in first" or any other error.
 --   begin;
+--   do $$ begin
+--     perform set_config('rw.internal', (select token from private.rw_secret limit 1), true);
+--   end $$;
 --   update public.items set photo_ref = 'test' where item_id = '<item id>';
 --   rollback;
 --
