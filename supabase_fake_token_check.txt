@@ -1,0 +1,3 @@
+Wed Nov 25 10:02:09 PM UTC 2026
+verify_user against live Supabase with a fake token:
+result: 401 sign in required

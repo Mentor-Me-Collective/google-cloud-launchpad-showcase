@@ -19,6 +19,7 @@ MAX_BYTES = 5 * 1024 * 1024          # 5 MB upload limit
 MAX_PIXELS = 50_000_000              # pixel bomb limit
 ALLOWED = {"JPEG", "PNG"}            # allowlist
 MAX_SIDE = 1024                      # shrink before sending to NVIDIA
+ITEM_ID = re.compile(r"I\d{3,6}")    # NEW: item ids look like I013; anything else is refused (it goes into the bucket path)
 
 NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 PROMPT = (
@@ -155,11 +156,8 @@ def process_upload(data, item_id, detect=None, store=None, out=None):
         return {"decision": decision, "reason": reason,
                 "photo_ref": photo_ref, "photo_hash": photo_hash}
 
-    try:
-        item = int(item_id)
-        if item <= 0:
-            raise ValueError
-    except (TypeError, ValueError):
+    item = str(item_id)                       # NEW: ids are text like I005
+    if not ITEM_ID.fullmatch(item):           # NEW: only I + 3-6 digits, so nothing odd gets into the path
         return done("REJECT", "invalid item", "input")
 
     try:
@@ -189,3 +187,4 @@ def process_upload(data, item_id, detect=None, store=None, out=None):
     if people == "ACCEPT":
         return done("ACCEPT", "passed all checks", "ALL", path, photo_hash)
     return done("HOLD_FOR_REVIEW", "held for approver review", "T3", path, photo_hash)
+    
