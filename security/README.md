@@ -46,3 +46,39 @@ A photo is held when the person check could not run (for example, the NVIDIA ser
 - **What to do:** if a held photo shows a person, delete it right away (`gcloud storage rm gs://resourcewise-514620-photos/held/<item_id>/<hash>.jpg`) and ask the lister to retake it. If it has no person, ask the lister to re-upload so it runs through the check again.
 - **Automatic deletion:** a bucket lifecycle rule deletes everything in held/ after 7 days, so nothing is kept longer even if a review is missed.
 - **The app cannot delete:** its account only has create and read access, so deletions are done by a person with Storage Admin.
+## Known limitations and how we handled them
+
+**Solved** = fixed and tested. **Reduced** = risk lowered, gap noted. **Open** = not done yet.
+
+### Solved
+
+| Risk | How we solved it | Proof |
+|---|---|---|
+| Fake, oversized or "pixel bomb" uploads | Allowlist (JPEG/PNG), 5 MB limit, 50 MP limit; uploads read only up to 5 MB + 1 byte | `evidence/rejected_photo_demo.*`, tests |
+| Hidden GPS/metadata or data hidden inside images | Every photo is rebuilt from pixels only, so metadata and extra data are dropped | hidden-payload test |
+| Faked logins | The service asks Supabase to verify the login token; fake or expired tokens get 401 | `evidence/supabase_fake_token_check.txt` |
+| Photo on someone else's item, another school's item, or after approval | Endpoint checks school, lister and `submitted` status; the database UPDATE re-checks all three | photo_service tests |
+| Path tricks through the item id (e.g. `../`) | Ids must be exactly `I` + 3-6 digits in both files; anything else is refused before the database or bucket | real-id tests |
+| Review finding: real ids like `I005` were rejected (`int()`) | Replaced with the I-id rule, plus a test using the real `process_upload` | #33 |
+| NVIDIA key misuse | App-only key in Secret Manager; personal key disabled | `evidence/gcp_setup_checks.txt` |
+| Exposed info on the service | API docs pages off; security headers on every response | header test |
+
+### Reduced
+
+| Risk | What we did | What's left |
+|---|---|---|
+| Photos showing people or students | NVIDIA person check rejects them; if the model fails, the photo is held, not accepted. Manual repo check found 3 old photos; I013 replaced and re-checked (NO PERSON). | AI can miss things, so an approver still reviews `held/` |
+| Service connects as `postgres`; rw.internal token skips `items_guard` | Token in Secret Manager, readable only by `resourcewise-run`; applies inside one transaction only; every rule repeated in code and in the UPDATE | Future idea: narrow DB role (UPDATE `photo_ref`/`photo_hash`, SELECT items/profiles) |
+| No audit event for photo uploads | Every decision is logged as JSON to Cloud Logging | `ITEM_PHOTO_ADDED` skipped; events table has no hash chain yet |
+| Held photos | Private bucket, never shown publicly, auto-deleted after 7 days | Depends on an approver reviewing within 7 days |
+| Public endpoint (`--allow-unauthenticated`) | Every upload needs a valid Supabase login; max 3 instances caps cost | No per-user rate limit |
+
+### Open
+
+| Item | Waiting on |
+|---|---|
+| Deploy the photo service | GCP permissions |
+| Full test suite on main (49 tests) | Tests-only PR |
+| `ALLOWED_ORIGINS` (which web address may call the service) | Hosted app address |
+| ZAP rerun + XSS checks XI10/XI11 on the live app | Hosted screens + test sign-in |
+| `photo_ref`/`photo_hash` columns + confirm check fix (005) | Database migrations |
