@@ -28,7 +28,8 @@ class FakeVision:
         self.calls.append((len(image), content_type, playbook_task_id))
         if self.raises:
             raise self.raises
-        return ({"verdict": self.verdict, "reading_f": 72.0, "what_i_see": "a thermostat", "reason": "reads 72"},
+        reading = 85.0 if self.verdict == "fail" else 72.0
+        return ({"verdict": self.verdict, "reading_f": reading, "what_i_see": "a thermostat", "reason": f"reads {reading:g}"},
                 {"model_id": self.model_id, "latency_ms": 5})
 
 
@@ -175,3 +176,20 @@ def test_parse_answer_rejects_garbage():
         parse_answer("I think it is fine")
     with pytest.raises(ValueError):
         parse_answer('{"verdict": "approved"}')
+
+
+def test_ht01_threshold_overrides_contradictory_model_verdict():
+    from app.vision import apply_threshold
+    # model read 78 but said fail: the server applies the rule -> pass
+    a = apply_threshold("HT-01", {"verdict": "fail", "reading_f": 78.0, "what_i_see": "", "reason": "meets rule"})
+    assert a["verdict"] == "pass" and a["model_verdict"] == "fail"
+    # model read 85 but said pass -> fail
+    b = apply_threshold("HT-01", {"verdict": "pass", "reading_f": 85.0, "what_i_see": "", "reason": ""})
+    assert b["verdict"] == "fail"
+    # consistent answers, unclear answers, missing readings and other tasks are left alone
+    c = {"verdict": "pass", "reading_f": 70.0, "what_i_see": "", "reason": "ok"}
+    assert apply_threshold("HT-01", c) == c
+    u = {"verdict": "unclear", "reading_f": None, "what_i_see": "", "reason": ""}
+    assert apply_threshold("HT-01", u) == u
+    w = {"verdict": "fail", "reading_f": 70.0, "what_i_see": "", "reason": ""}
+    assert apply_threshold("HT-07", w) == w
