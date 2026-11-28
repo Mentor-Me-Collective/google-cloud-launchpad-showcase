@@ -116,7 +116,7 @@ test("a consent switch without a PIN is refused and nothing changes", async () =
     { type: "Photos", to: "withdrawn" },
     { type: "Photos", to: "withdrawn", pin: "" },
     { type: "Photos", to: "withdrawn", pin: "12" },
-    { type: "Photos", to: "withdrawn", pin: 0000 },
+    { type: "Photos", to: "withdrawn", pin: 0 },
   ]) {
     const r = await handleConsentChange(amara, body);
     assert.equal(r.status, 400, JSON.stringify(body));

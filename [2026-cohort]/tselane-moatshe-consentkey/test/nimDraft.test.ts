@@ -192,7 +192,7 @@ test("PIN: right PIN passes, wrong PIN fails, and the hash is not the PIN", () =
   const wrong = pins.verify("P-001", "1111");
   assert.equal(wrong.ok, false);
   assert.equal(pins.verify("P-001", undefined).ok, false);
-  assert.equal(pins.verify("P-001", 0000).ok, false);
+  assert.equal(pins.verify("P-001", 0).ok, false);
   assert.equal(pins.verify("P-999", "0000").ok, false); // unknown parent
   assert.throws(() => pins.setPin("P-002", "12"), /PIN/);
 });
