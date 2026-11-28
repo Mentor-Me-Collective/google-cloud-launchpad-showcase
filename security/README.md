@@ -85,5 +85,4 @@ A photo is held when the person check could not run (for example, the NVIDIA ser
 | Full test suite on main (49 tests) | Tests-only PR |
 | `ALLOWED_ORIGINS` (which web address may call the service) | Hosted app address |
 | ZAP rerun + XSS checks XI10/XI11 on the live app screens | Hosted screens + test sign-in |
-| Real upload test with a real login | A signed-in test from the app |
-| `photo_ref`/`photo_hash` columns + confirm check fix (005) | Database migrations |
+| No real end-to-end test | Signed in as a demo lister, listed a test item, uploaded a photo to the live service: every check ran (incl. NVIDIA person check), photo saved to Cloud Storage, photo_ref + photo_hash written through the lock, HTTP 200 | `evidence/live_e2e_decision_log.txt` |
