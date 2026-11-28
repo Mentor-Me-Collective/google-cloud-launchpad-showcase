@@ -43,7 +43,7 @@ def broken_ai(b):
     raise RuntimeError("AI down")
 
 
-def run(data, item_id=42, detect=no_person, store=None):
+def run(data, item_id="I042", detect=no_person, store=None):
     store = store if store is not None else FakeStore()
     out = io.StringIO()
     result = ps.process_upload(data, item_id, detect=detect, store=store, out=out)
@@ -58,7 +58,7 @@ def test_accept_stores_only_clean_photo():
     result, store, logs = run(jpeg(with_exif=True))
     assert set(result) == KEYS
     assert result["decision"] == "ACCEPT"
-    assert result["photo_ref"] == f"items/42/{result['photo_hash']}.jpg"
+    assert result["photo_ref"] == f"items/I042/{result['photo_hash']}.jpg"
     saved = store.saved[result["photo_ref"]]
     assert ps.photo_fingerprint(saved) == result["photo_hash"]
     assert len(Image.open(io.BytesIO(saved)).getexif()) == 0
@@ -95,7 +95,7 @@ def test_person_rejected_and_never_stored():
 def test_ai_failure_held_privately():
     result, store, _ = run(jpeg(), detect=broken_ai)
     assert result["decision"] == "HOLD_FOR_REVIEW"
-    assert result["photo_ref"].startswith("held/42/")
+    assert result["photo_ref"].startswith("held/I042/")
     assert result["photo_ref"] in store.saved
 
 
