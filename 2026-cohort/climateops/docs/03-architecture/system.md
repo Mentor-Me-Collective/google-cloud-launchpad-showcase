@@ -56,7 +56,7 @@ Google Cloud Run hosts the API and management workflow. Cloud Scheduler performs
 
 ### 1. Operations Command Center (`web/index.html`)
 The central dashboard is served directly from Google Cloud Run (`/`) and connects via REST to `/api/v1`. It includes:
-- **Climate Hazard Simulator & Scenario Controller**: Allows operators and evaluators to test resilience across diverse weather regimes (Extreme Heat Wave 🔥 at 104°F, Severe Winter Freeze ❄️ at 16°F Code Blue, and Moderate Baseline 🍃 at 72°F, plus Live NWS Feed).
+- **Heat What-If Preview**: A temperature slider (80°F to 115°F) shows how the ranking could shift as heat rises. It is an illustrative browser preview; the official ranking comes from the server's scoring formula. Scope is heat only (ADR-002).
 - **Dynamic KPI & Forecast Replay**: Hourly forecast curve adjusts dynamically to hazard type, displaying peak danger thresholds and spatial risk mapping across South Bronx Community District 1.
 - **Human Approval Gate (ADR-001)**: Mandatory manager sign-off on AI-synthesized readiness briefs before task dispatch.
 - **Truthful Provenance & Data Freshness**: Clear visual badges (`PUBLIC_VERIFIED` vs `DEMO_SYNTHETIC`, `[DEMO/SIMULATED]` replay markers).
