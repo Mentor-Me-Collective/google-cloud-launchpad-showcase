@@ -77,7 +77,7 @@ A photo is held when the person check could not run (for example, the NVIDIA ser
 
 | Item | Waiting on |
 |---|---|
-| Deploy the photo service | GCP permissions |
+| Photo service not deployed | Live on Cloud Run as resourcewise-photos; smoke test: health ok, 6 headers, fake login 401, docs 404 | evidence/live_smoke_test.txt |
 | Full test suite on main (49 tests) | Tests-only PR |
 | `ALLOWED_ORIGINS` (which web address may call the service) | Hosted app address |
 | ZAP rerun + XSS checks XI10/XI11 on the live app | Hosted screens + test sign-in |
