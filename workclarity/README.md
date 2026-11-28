@@ -296,6 +296,6 @@ Both reported zero invented shifts in that historical evaluation. These are **sy
 | **Castro Mzizi** | Product/worker experience, frontend and AI-extraction integration, safeguards. |
 | **Lavanya Sai Bandla** | Quality assurance, test verification, and cross-platform review. |
 
-Created for the **Mentor Me Collective × Google Cloud Launchpad** hackathon. Target submission: **28 November 2026**.
+Created for the **Mentor Me Collective × Google Cloud Launchpad** BUILD Capstone. Target submission: **28 November 2026**.
 
 > This README documents the V1 implementation in the `feature/workclarity-v1-mvp` branch, including its current functionality, verification evidence, and known limitations. It is not a certification of production readiness.
