@@ -1,0 +1,5 @@
+Sat Nov 28 04:02:13 PM UTC 2026
+== allowed: http://localhost:3000 (want 200) ==
+200
+== not allowed: https://evil.example (want 400) ==
+400

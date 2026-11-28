@@ -1,0 +1,17 @@
+Sat Nov 28 12:46:35 AM UTC 2026
+Service: https://resourcewise-photos-5jkazvkeda-uc.a.run.app
+== 1. health ==
+{"status":"ok"}
+== 2. security headers ==
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-security-policy: default-src 'none'; frame-ancestors 'none'
+referrer-policy: no-referrer
+strict-transport-security: max-age=31536000; includeSubDomains
+cache-control: no-store
+== 3. no login (want 401 or 422) ==
+422
+== 4. fake login (want 401) ==
+401
+== 5. docs page off (want 404) ==
+404
