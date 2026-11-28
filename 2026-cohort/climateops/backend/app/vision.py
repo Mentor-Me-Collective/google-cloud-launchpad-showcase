@@ -113,6 +113,25 @@ def parse_answer(text: str) -> dict[str, Any]:
             "what_i_see": str(obj.get("what_i_see") or "")[:300], "reason": str(obj.get("reason") or "")[:300]}
 
 
+# HT-01 has a numeric rule. The model reads the number; the server applies the rule, so a
+# model that reads 78°F but answers "fail" (or reads 85°F but answers "pass") cannot contradict it.
+HT01_MAX_F = 78.0
+
+
+def apply_threshold(playbook_task_id: str, answer: dict[str, Any]) -> dict[str, Any]:
+    if playbook_task_id != "HT-01" or answer.get("verdict") not in ("pass", "fail"):
+        return answer
+    reading = answer.get("reading_f")
+    if reading is None:
+        return answer
+    expected = "pass" if reading <= HT01_MAX_F else "fail"
+    if answer["verdict"] == expected:
+        return answer
+    word = "at or below" if expected == "pass" else "above"
+    return {**answer, "verdict": expected, "model_verdict": answer["verdict"],
+            "reason": f"Reads {reading:g}°F, which is {word} the 78°F limit (rule applied by the server)."}
+
+
 def run_photo_check(vision: Vision | None, image: bytes, content_type: str, playbook_task_id: str) -> dict[str, Any]:
     """Never raises. Returns the ai_check record stored on the task's evidence."""
     base: dict[str, Any] = {"advisory": True, "checked_at": datetime.now(timezone.utc).isoformat(),
@@ -123,6 +142,7 @@ def run_photo_check(vision: Vision | None, image: bytes, content_type: str, play
         return {**base, "status": "unavailable", "reason": "Vision model not configured; manager reviews by hand."}
     try:
         answer, meta = vision.check(image, content_type, playbook_task_id)
+        answer = apply_threshold(playbook_task_id, answer)
         return {**base, **meta, **answer, "status": "done"}
     except Exception as e:  # noqa: BLE001 - deliberate: any failure -> manual review
         return {**base, "status": "unavailable", "error": f"{type(e).__name__}: {str(e)[:160]}",
