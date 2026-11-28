@@ -30,7 +30,7 @@ A South Bronx facility manager with limited staff can understand an extreme-heat
 
 ## Team responsibilities
 
-- **Blanca Perez (Team Lead · AI Research Foundations):** Builds the core pipeline from forecast to cited readiness brief, NVIDIA NIM models (`nvidia/nemotron-3.5-bolt-e4b` and `meta/llama-3.2-90b-vision-instruct`), model behavior, and visible prioritization.
+- **Blanca Perez (Team Lead · AI Research Foundations):** Builds the core pipeline from forecast to cited readiness brief, NVIDIA NIM models (`nvidia/nemotron-3.5-bolt-e4b` and `nvidia/nemotron-3.5-super-vl-120b-a12b`), model behavior, and visible prioritization.
 - **Justin Mafie (AI Cloud Leader):** Defines the workflow, requirements, feature priorities, manager approval flow, value framing, UI/UX console engineering, and Cloud Run deployment.
 - **Kseniya Naumovich (Cloud Data Analytics):** Validates data, facility and neighborhood records, forecast quality, success metrics, and evaluation sets.
 - **Shiksha Kandel (Cloud Cybersecurity):** Secures access, sign-in and RBAC roles, API key management in Secret Manager, input validation, and privacy of facility data.
