@@ -1,6 +1,6 @@
 # TEAM START: read this first (Mon 2 Nov)
 
-**What exists now:** a working backend + console that already enforces the hard rule (no task until a manager approves the exact brief version). 44 tests pass. It runs on simulated data with no keys. Your job is to replace the fakes with real things, not to rebuild.
+**What exists now:** a working backend + console that already enforces the hard rule (no task until a manager approves the exact brief version). 108 tests pass. It runs on simulated data with no keys. Your job is to replace the fakes with real things, not to rebuild.
 
 ## 5-minute start
 ```bash
@@ -17,7 +17,7 @@ Console sign-ins are fake DEMO users. Weather in demo mode is a labelled SIMULAT
 ## Who changes what (one owner per file avoids conflicts)
 | Person | Role & Focus | Files |
 |---|---|---|
-| **Blanca (`@bcperez14`)** | **Team Lead · AI Research Foundations:** NVIDIA NIM models (`nvidia/nemotron-3.5-bolt-e4b` & `meta/llama-3.2-90b-vision-instruct`), model behavior, prompt tuning, Firestore integration, Cloud Scheduler setup. | `nim.py`, `deploy/`, `store.py` |
+| **Blanca (`@bcperez14`)** | **Team Lead · AI Research Foundations:** NVIDIA NIM models (`nvidia/nemotron-3.5-bolt-e4b` & `nvidia/nemotron-3.5-super-vl-120b-a12b`), model behavior, prompt tuning, Firestore integration, Cloud Scheduler setup. | `nim.py`, `deploy/`, `store.py` |
 | **Justin (`@creova-gif`)** | **AI Cloud Leader:** Workflow definition, requirements, feature priorities, manager approval flow, value framing, UI/UX console engineering, Cloud Run container deployment. | `docs/02-product`, `docs/09-submission`, `web/` |
 | **Kseniya (`@ksen-nm`)** | **Cloud Data Analytics:** Fill `data/fixtures/public_sites.csv` (5-10 verified sites), scoring factors/weights, simulated weather fixtures, dataset validation. | `scoring.py`, `data/fixtures/*`, `docs/01-research`, `docs/04-data` |
 | **Shiksha (`@Shiksha99`)** | **Cloud Cybersecurity:** Secret storage (`scan_secrets.py`), auth review, RBAC role enforcement, Cloud Storage signed upload security, STRIDE threat modeling. | `auth.py`, `scripts/scan_secrets.py`, `docs/06-security` |
