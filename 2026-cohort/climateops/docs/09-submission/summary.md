@@ -1,156 +1,96 @@
-# ClimateOps: SDG 13 Extreme Heat Readiness MVP
-## Comprehensive Submission Summary (≤3 Pages)
+# ClimateOps
 
-**Production Service:** [https://climateops-api-4twvqq3jta-uc.a.run.app](https://climateops-api-4twvqq3jta-uc.a.run.app)  
-**OpenAPI Specification:** [https://climateops-api-4twvqq3jta-uc.a.run.app/docs](https://climateops-api-4twvqq3jta-uc.a.run.app/docs)  
-**Verification Date:** 7 November 2026  
-**Target SDG:** UN Sustainable Development Goal 13: Climate Action (Target 13.1 — Climate Resilience & Adaptive Capacity)  
-**Team:** Blanca (`@bcperez14`, Team Lead · AI Research Foundations), Justin (`@creova-gif`, AI Cloud Leader), Kseniya (`@ksen-nm`, Cloud Data Analytics Lead), Shiksha (`@Shiksha99`, Cloud Cybersecurity Lead)
+*Extreme heat readiness for South Bronx community facilities · SDG 13 (Climate Action)*
 
----
+**Team**
 
-### 1. Problem Grounding, Audience, and SDG 13 Alignment
+- Blanca Perez: Team Lead, AI Research
+- Justin Mafie: AI Cloud Lead
+- Shiksha Kandel: Cloud Cybersecurity
+- Kseniya Naumovich: Cloud Data Analytics
 
-Extreme heat is the single deadliest weather-related phenomenon in the United States, causing more fatalities annually than hurricanes, tornadoes, and floods combined. This mortality burden falls overwhelmingly on low-income, historically disinvested urban neighborhoods where aging physical infrastructure, minimal urban tree canopy, and dense asphalt create severe urban heat islands. 
+**Live app:** [climateops-api-4twvqq3jta-uc.a.run.app](https://climateops-api-4twvqq3jta-uc.a.run.app)
 
-In New York City, the epicenter of this crisis is the South Bronx neighborhood of Mott Haven / Melrose (Bronx Community District 1). According to the New York City Department of Health and Mental Hygiene (NYC DOHMH), this district bears a **Heat Vulnerability Index (HVI) of 5 out of 5**—the highest risk classification in the city. Surface temperatures regularly exceed coastal neighborhoods by up to $8.6^\circ\text{F}$, and emergency department visits for heat-related illnesses are more than double the municipal average.
+## 1. Research
 
-#### The Operational Coordination Breakdown
-While meteorological tracking by the National Weather Service (NWS) has reached unprecedented precision, **operational translation at the ground level remains severely broken**. Facility managers operating community centers, senior day-care facilities, public housing complexes, and youth gyms face three crippling friction points:
-1. **Alert Lag & Context Disconnect:** NWS heat advisories and warnings are broadcast as raw Common Alerting Protocol (CAP) or unstructured text bulletins. These alerts contain no building context, occupancy telemetry, or HVAC operating status.
-2. **Priority Paralysis:** Small municipal and non-profit operations teams are forced to balance multiple physical facilities simultaneously without an objective, explainable method to triage site urgency. Critical factors—such as defective chillers, unconfirmed water supplies, and high concentrations of vulnerable seniors or children—are evaluated on ad-hoc intuition.
-3. **Unaccountable Execution (The "Chat-App Void"):** Facility instructions are routinely disseminated across ephemeral group chats and text messages. Important tasks (verifying backup generators, confirming chiller setpoints, stocking hydration) lack verifiable proof of execution, role authorization, or an immutable audit trail.
+Extreme heat is the deadliest weather hazard in New York City. The NYC Health Department estimates that about 500 New Yorkers die from heat-related causes each year. Risk is not spread evenly: Mott Haven and Melrose in the South Bronx rate 5 of 5, the highest level, on the city’s Heat Vulnerability Index.
 
-**Scope & MVP Boundary:** ClimateOps explicitly defines its boundaries: we provide extreme heat readiness coordination across 8 verified public facilities in the Mott Haven/Melrose corridor, evaluated across two isolated tenant workspaces (`demo-a` and `demo-b`). We make no unsubstantiated claims of lives saved or automated 911 dispatch; our engine enforces accountable physical building preparation before heat emergencies peak.
+Our research found that the weak link is coordination, not forecasting. The National Weather Service already issues good heat warnings. The problem is what happens next for a facility manager who runs several community sites, such as senior centers, libraries and recreation centers, with a small staff:
 
----
+- **Warnings don’t name buildings.** A warning covers a whole area, not which site needs attention first.
+- **There is no clear priority.** Sites differ in who uses them, how many people are on site and whether the AC works.
+- **There is no proof the work was done.** Checklists go out in group chats, with no approval and no record.
 
-### 2. Solution Overview & The Approval-First Gate (ADR-001)
+We did not interview facility staff during this project, so the readiness tasks follow published NYC heat guidance, and the audience is a stated assumption to test in a pilot.
 
-ClimateOps introduces a **human-centered, approval-first readiness coordination paradigm**. Rather than relying on autonomous AI agents to dispatch physical tasks or generate black-box scores, ClimateOps enforces strict architectural separation between deterministic risk scoring, cited AI brief synthesis, and mandatory human authorization.
+## 2. Solution
 
-```
-┌─────────────────┐     ┌─────────────────────┐     ┌──────────────────────┐
-│  1. Ingest NWS  │────▶│ 2. Deterministic    │────▶│ 3. NVIDIA NIM Cited  │
-│  Alerts & Temps │     │    5-Factor Scorer  │     │    Readiness Brief   │
-└─────────────────┘     └─────────────────────┘     └──────────┬───────────┘
-                                                               │
-                                                    [ADR-001 Approval Gate]
-                                                    Mandatory Human Signoff
-                                                               │
-┌─────────────────┐     ┌─────────────────────┐     ┌──────────▼───────────┐
-│ 6. Manager Sign-│◀────│ 5. Staff Proof      │◀────│ 4. Operational Tasks │
-│    off & Ledger │     │    Upload (GCS)     │     │    Dispatched        │
-└─────────────────┘     └─────────────────────┘     └──────────────────────┘
-```
+ClimateOps turns a heat warning into a ranked, approved and verified readiness plan in four steps:
 
-#### Friction-to-Feature Matrix
-| Operational Friction Point | ClimateOps Solution Feature | Architectural Invariant |
-|---|---|---|
-| Alert Lag & Context Disconnect | Automated 5-min NWS Alert Ingestion | Geo-targeted bounding box (`SRC-NWS-OKX`) |
-| Priority Paralysis | Deterministic 5-Factor Vulnerability Scorer | Transparent 0–100 score; zero black-box AI |
-| Uncertain / Halting Synthesis | Evidence-Grounded Brief (NVIDIA NIM) | 100% cited source tags (`[SRC-*]`, `[FAC:*]`) |
-| Unaccountable Task Dispatch | **Mandatory Manager Approval Gate (ADR-001)** | Cryptographic SHA-256 content hash binding |
-| Verification Void | Tamper-Evident Photo Proof Direct Upload | Short-lived (15-min) GCS signed HMAC PUT URLs |
-| Compliance & Dispute Risk | Immutable Event-Sourced Audit Ledger | Append-only Firestore audit trail |
+1. **Alert:** the app pulls National Weather Service heat alerts for the area.
+2. **Rank and brief:** a fixed formula scores each facility from 0 to 100, and NVIDIA AI drafts a readiness brief in which every claim cites its source.
+3. **Approve:** a manager reviews the brief. No task can be created until the manager approves that exact version.
+4. **Prove and verify:** staff complete tasks and upload a photo, an AI photo check gives a second opinion, and the manager signs off. Every step is logged.
 
-#### Hard Rule: Manager Approval Gate (ADR-001)
-> **"No operational task may be created or assigned until an authorized manager approves the exact immutable version and cryptographic content hash of the readiness brief."**
+The AI has a deliberately limited job. It never ranks facilities or approves anything; it writes, and it must cite. People make every decision.
 
-This rule is enforced directly within the API kernel:
-- **Role Invariant:** Field staff or external observers attempting to approve a brief receive an immediate `HTTP 403 Forbidden`.
-- **Precondition Invariant:** Invoking `/tasks/generate` against a brief in `DRAFT` or `REVISED` status returns `HTTP 409 Conflict`.
-- **Tamper Invariant:** If a manager edits even a single character of a brief, the system increments the version, recalculates the SHA-256 hash, and immediately reverts status to `DRAFT`, revoking any prior approval.
-- **Proof-of-Work Invariant:** Tasks cannot be closed with a simple checkbox. Staff must capture and upload timestamped photo evidence to private Cloud Storage, which the manager must inspect before marking the task verified.
+## 3. Implementation plan
 
----
+ClimateOps is a Python backend with a web console, running on **Google Cloud**:
 
-### 3. Architecture & Production Integration: Google Cloud + NVIDIA NIM
+- **Cloud Run** hosts the app and its API.
+- **Firestore** stores facilities, briefs, approvals, tasks and the audit log.
+- **Cloud Storage** holds staff photo proof in a private bucket.
+- **Secret Manager** keeps API keys out of the code.
+- **Cloud Scheduler** checks for new heat alerts every 5 minutes.
 
-ClimateOps bridges Google Cloud's serverless infrastructure with NVIDIA's accelerated generative AI inference:
+**NVIDIA NIM** powers two features: **Nemotron 3.5** writes the readiness brief, and **Nemotron Super VL** checks staff photos for three tasks (thermostat at 78°F or below, drinking water available, blinds closed).
 
-```
- [api.weather.gov] (NWS Alerts & Forecasts)
-        │
-        ▼ (every 5 min)
- [Google Cloud Scheduler] ──(X-Ingest-Token)──┐
-                                              ▼
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │  Google Cloud Run (us-central1): climateops-api (FastAPI + Modern Web UI)   │
- │                                                                             │
- │  ┌─────────────────────┐   ┌────────────────────────┐   ┌─────────────────┐ │
- │  │ Deterministic Scorer│──▶│ NVIDIA NIM Integration │──▶│Citation Verifier│ │
- │  │ (5-Factor Formula)  │   │ nemotron-3.5-bolt-e4b  │   │ (AST & Regex)   │ │
- │  └─────────────────────┘   └───────────┬────────────┘   └─────────────────┘ │
- │                                        │                                    │
- │                                        ▼ (OpenAI-compatible client)         │
- │                        [NVIDIA NIM API Catalog]                             │
- │                        (Latency: ~10.6s | Fallback: Deterministic Template) │
- └──────────────────┬─────────────────────┬──────────────────────────┬─────────┘
-                    │                     │                          │
-                    ▼                     ▼                          ▼
-       [Google Cloud Firestore]  [Google Cloud Storage]  [Google Secret Manager]
-       - Multi-tenant data       - Private proof bucket  - nvidia-api-key
-       - Versioned brief store   - Short-lived signed    - ingest-token
-       - Immutable audit log       HMAC upload URLs      - Zero secrets in git
-```
+Three design choices keep it safe. The approval rule is enforced by the server, not just the screen. A citation check rejects any brief that cites a source that isn’t in the evidence. And if the AI fails, a clearly labelled template brief takes over, so the manager is never left without a plan.
 
-1. **Google Cloud Run:** Hosts the containerized FastAPI backend and responsive emerald web dashboard in `us-central1`. Configured with automated health checking (`/healthz`), auto-scaling, and container execution timeouts tailored for model inference.
-2. **NVIDIA NIM API Catalog (`nvidia/nemotron-3.5-bolt-e4b` & `meta/llama-3.2-90b-vision-instruct`):**
-   - **Operational Briefing:** `nvidia/nemotron-3.5-bolt-e4b` generates structured, evidence-grounded operational briefs in ~10.6s. The model is strictly constrained to the verified evidence bundle JSON. Every claim and action item must cite explicit source identifiers (`[SRC-NWS-OKX]`, `[FAC:FAC-PATTERSON-CC]`). The model cannot autonomously approve tasks or invent unverified scores.
-   - **Multimodal Visual Inspection:** `meta/llama-3.2-90b-vision-instruct` provides visual reasoning and verification over uploaded facility completion evidence (HVAC compressor service tags, chiller pressure gauges, cooling center thermostat photos), ensuring physical proof matches assigned readiness tasks before final sign-off.
-3. **Citation Validator & Fallback Resiliency:** A post-inference verification engine parses model output with regular expressions and AST traversal, verifying that every citation exists in the evidence bundle. If the NVIDIA NIM endpoint is unreachable, ClimateOps automatically falls back to an evidence-grounded deterministic template, ensuring zero operational downtime.
-4. **Google Cloud Firestore (Native Mode):** Stores multi-tenant facility profiles, versioned readiness briefs, cryptographic approvals, operational tasks, and an immutable event-sourced audit ledger.
-5. **Private Google Cloud Storage:** Staff proof images are uploaded directly from client browsers to a private bucket using time-limited (15-minute) HMAC-signed PUT URLs, eliminating proxy memory bottlenecks on Cloud Run.
-6. **Google Secret Manager:** Securely provisions `nvidia-api-key` and `ingest-token` directly into the container runtime. Zero API keys, service account credentials, or secrets exist in the git repository.
-7. **Google Cloud Scheduler:** Executes automated 5-minute cron invocations against `/internal/ingest` with secure token headers to maintain fresh NWS weather data.
+The priority score uses five weighted factors: heat warning level (30), vulnerable users (25), no working AC (20), people on site (15) and low staffing (10). Missing or out-of-date information is flagged and lowers the confidence shown, instead of being treated as good news.
 
----
+## 4. Timeline
 
-### 4. Deterministic Scoring & Operational Task Lifecycle
+| Phase | What we did |
+|---|---|
+| Kickoff and scoping | Chose extreme heat in the South Bronx, defined the user and the “manager approves first” rule, and limited scope to heat only |
+| Newly hackathon | Built a first mobile prototype in a day, which shaped the ranking and the cited AI brief (kept for reference in a separate repo) |
+| Core build | Rebuilt the product as a backend and web console with scoring, the approval gate, tasks and the audit log, and deployed it to Cloud Run |
+| AI and data work | Ran NVIDIA smoke tests, compared models and prompts, researched and verified South Bronx facility data, and completed the security review |
+| Final features | Added the AI photo check and the improved prompt, loaded the verified facility data, and redeployed |
+| Submission | Built the deck, recorded the walkthrough, and finalized the README and this summary |
 
-#### Transparent 5-Factor Vulnerability Scoring (0–100)
-To eliminate black-box hallucinations in emergency triage, facility prioritization is computed via a transparent, formulaic model:
-$$\text{Priority Score} = \text{Hazard}_{30} + \text{Vulnerability}_{25} + \text{Cooling Risk}_{20} + \text{Occupancy}_{15} + \text{Staffing}_{10}$$
+## 5. Resources
 
-- **Hazard Level (30 pts):** NWS Excessive Heat Warning (30 pts), Watch (20 pts), Advisory (10 pts), Normal (0 pts).
-- **Occupant Vulnerability (25 pts):** High concentration of seniors or young children (25 pts), mixed/general public (12 pts).
-- **Cooling / AC Risk (20 pts):** Confirmed chiller/AC failure (20 pts), unverified cooling status (15 pts), fully functional (0 pts).
-- **Occupancy Load (15 pts):** Peak capacity $\ge 100$ occupants (15 pts), $50-99$ (10 pts), $<50$ (5 pts).
-- **Staffing Deficit (10 pts):** Reduced on-site staff ($<50\%$ coverage) (10 pts), normal staffing (0 pts).
+- **Google Cloud:** Cloud Run, Firestore, Cloud Storage, Secret Manager and Cloud Scheduler.
+- **NVIDIA NIM API:** Nemotron 3.5 (briefs) and Nemotron Super VL (photo check).
+- **Data:** National Weather Service alerts, the NYC Heat Vulnerability Index, and public facility records from NYC Parks and the New York Public Library. Facility status in the demo is labelled sample data.
+- **Team:** Blanca led the team and the AI research (model and prompt testing, the photo check). Justin built the backend, console and Cloud Run deployment. Kseniya researched and validated the facility data. Shiksha led security (sign-in and role tests, input checks, Secret Manager and the threat model).
 
-#### The Operational Task & Verification Lifecycle
-Once a readiness brief is approved by an authenticated manager:
-1. **Task Instantiation:** Specific tasks with strict completion deadlines (e.g., "Verify primary and backup chiller refrigerant pressure by 11:00 AM EDT") are created in Firestore.
-2. **Staff Assignment & Proof Upload:** A field staff member captures on-site visual evidence and requests an upload URL. The API issues a short-lived signed GCS PUT URL.
-3. **Direct Binary Upload:** The client uploads the binary image directly to Google Cloud Storage.
-4. **Manager Verification:** The manager views the proof image in the web console, confirms physical compliance, and marks the task verified. Every action records an immutable audit event with timestamps, actor IDs, and hash references.
+## 6. Risks and how we handled them
 
----
+| Risk | How we handled it |
+|---|---|
+| The AI writes something wrong | Every claim must cite a source; the citation check rejects bad briefs; a manager approves before anything happens |
+| Missing or stale data | Flagged and shown with a lower confidence level, never scored as zero |
+| A model is retired or fails | It happened: NVIDIA retired our first vision model mid-project. We tested and switched, and the template backup covers outages |
+| Data privacy and security | Role-based access, each organization’s data kept separate, keys in Secret Manager, and a privacy fix from our security review |
+| Overclaiming impact | The demo uses simulated alerts and sample facility status, so we make no claims about lives saved |
 
-### 5. Engineering Rigor, Verification, and Security Integrity
+## 7. Testing
 
-ClimateOps was engineered under strict software quality and security controls:
-- **Comprehensive Automated Test Suite:** **44 out of 44 automated backend tests** pass in `0.47s` via pytest, validating gate invariants, RBAC authorization boundaries, multi-tenant isolation, scoring math, and grounding policies.
-- **End-to-End Walkthrough Script (`demo_flow.py`):** Verified live against the deployed Cloud Run endpoint, executing all 12 operational stages from ingestion to manager proof signoff.
-- **Zero-Leak Secret Hygiene:** `scripts/scan_secrets.py` confirms clean git history with zero leaked credentials, certificates, or tokens.
-- **STRIDE Threat Modeling:** Formal mitigations for Spoofing (RBAC token headers), Tampering (content hash binding), Repudiation (immutable audit ledger), Information Disclosure (private GCS signed URLs), Denial of Service (stateless Cloud Run auto-scaling), and Elevation of Privilege (kernel-level 403 barriers).
-- **Architectural Decision Records (ADRs):** Ten formal ADRs govern the codebase, ensuring full architectural traceability from inception to release.
+- **108 automated tests** pass. They cover the approval rules, user roles, scoring, citation checks, organization separation and the photo check. A secret scan finds no keys in the code.
+- **AI brief accuracy:** after testing models and prompts, our rewritten prompt raised brief accuracy on our test cases from about 70% to 98–100%.
+- **AI photo check:** on 13 labeled test photos, it judged 12 correctly and caught all 6 bad photos. Its one miss was a good photo it marked “unclear,” which sends it to the manager instead of guessing.
+- **End to end:** a walkthrough script runs the full journey, from heat alert to manager sign-off, and confirms that tasks are blocked before approval.
 
----
+## 8. Next steps
 
-### 6. Team Contributions, Honest Boundaries, and Future Roadmap
+1. **Pilot with one facility team** in Mott Haven or Melrose, and interview managers and staff to test our assumptions.
+2. **Switch on live National Weather Service alerts** before next summer’s heat season.
+3. **Test the photo check on real staff photos,** and add more task types.
+4. **Replace the demo logins with real sign-in** for each organization.
+5. **Measure impact:** the time from heat alert to an approved plan, and the share of tasks with verified proof.
 
-#### Team Ownership & Specific Contributions
-- **Blanca (`@bcperez14`, Team Lead · AI Research Foundations):** End-to-end pipeline from forecast to cited readiness brief, NVIDIA NIM models (`nvidia/nemotron-3.5-bolt-e4b` for briefing & `meta/llama-3.2-90b-vision-instruct` for visual inspection), model behavior, Cloud Scheduler ingestion pipeline, and visible prioritization.
-- **Justin (`@creova-gif`, AI Cloud Leader):** Workflow definition, requirements, feature priorities, manager approval flow, value framing, UI/UX console engineering, Cloud Run container deployment, and end-to-end acceptance testing.
-- **Kseniya (`@ksen-nm`, Cloud Data Analytics Lead):** South Bronx public facility research, Mott Haven & Melrose data validation, data schemas, simulated weather fixtures, deterministic scoring algorithms, and data provenance auditing.
-- **Shiksha (`@Shiksha99`, Cloud Cybersecurity Lead):** STRIDE threat modeling, access security and RBAC roles, Secret Manager integration, GCS signed upload security, and immutable event ledger design.
-
-#### Honest Boundaries & Disclosures
-1. **Operational Grounding & Data Boundaries:** Operational workflows and task templates are grounded in published NYC Emergency Management (NYCEM) Heat Emergency Plans, NYC DOHMH cooling center protocols, and CDC/OSHA facility heat safety guidelines. Direct municipal operator fieldwork was explicitly excluded from scope to respect institutional research boundaries, while facility telemetry is maintained as transparent DEMO records.
-2. **No Medical Claims:** The system coordinates building operational readiness; it does not claim to replace emergency medical services or 911 dispatch.
-
-#### Future Roadmap
-- **Phase 2 (Q1 2027):** Real-time building telemetry ingestion via Google Cloud Pub/Sub and IoT sensors for automated chiller temperature and vibration tracking.
-- **Phase 3 (Q2 2027):** Direct integration with NYC 311 Cooling Center directory and local Mutual Aid SMS networks for automated community refuge notifications.
+**What we learned:** the prompt mattered more than the model; AI earns trust when it has a clear, limited job; plan for what you don’t control; and security reviews find real problems.
