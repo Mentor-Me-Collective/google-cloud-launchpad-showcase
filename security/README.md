@@ -83,6 +83,11 @@ A photo is held when the person check could not run (for example, the NVIDIA ser
 | Item | Waiting on |
 |---|---|
 | Full test suite on main (49 tests) | Tests-only PR |
-| `ALLOWED_ORIGINS` (which web address may call the service) | Hosted app address |
-| ZAP rerun + XSS checks XI10/XI11 on the live app screens | Hosted screens + test sign-in |
+| `ALLOWED_ORIGINS` for the hosted site | Currently allows only `http://localhost:3000` for testing; other sites blocked (`evidence/cors_check.txt`). Swap in the hosted address once known |
 | No real end-to-end test | Signed in as a demo lister, listed a test item, uploaded a photo to the live service: every check ran (incl. NVIDIA person check), photo saved to Cloud Storage, photo_ref + photo_hash written through the lock, HTTP 200 | `evidence/live_e2e_decision_log.txt` |
+
+### Future ideas
+- Signed-URL endpoint so the app can display photos from the private bucket (short-lived links, no public bucket)
+- Narrow database role for the photo service
+- `ITEM_PHOTO_ADDED` events with a hash chain
+- Per-user upload rate limit
