@@ -1,5 +1,8 @@
 # ClimateOps — SDG 13 Extreme Heat Readiness MVP (8-Slide Deck)
 
+> **Note:** This is an earlier draft outline. The final submitted deck is [ClimateOps_Deck.pdf](ClimateOps_Deck.pdf).
+
+
 > **Format:** Official 8-Slide Hackathon / Capstone Presentation Deck  
 > **Target Audience:** Hackathon Judges, Climate Resilience Operators, Municipal Stakeholders  
 > **Production Service:** [https://climateops-api-4twvqq3jta-uc.a.run.app](https://climateops-api-4twvqq3jta-uc.a.run.app)  

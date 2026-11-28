@@ -205,7 +205,7 @@ Before pressing the record button, ensure the following steps are prepared:
    - `TASK_VERIFIED (Justin)`
 
 #### Verbatim Spoken Narrative
-> **Blanca:** *"Switching back to the facility manager, we inspect Marcus's uploaded photo proof. Supported by NVIDIA's `meta/llama-3.2-90b-vision-instruct` multimodal model, the system visually inspects uploaded inspection tags and chiller gauges to verify operating conditions. The manager clicks 'Verify & Sign Off'."*
+> **Blanca:** *"Switching back to the facility manager, we inspect Marcus's uploaded photo proof. NVIDIA's `nvidia/nemotron-3.5-super-vl-120b-a12b` model gives an advisory AI photo check, suggesting pass, fail or unclear, and the manager makes the final call. The manager clicks 'Verify & Sign Off'."*
 > 
 > **Shiksha:** *"Finally, we navigate to the Audit Ledger. Powered by Google Cloud Firestore native mode event sourcing, every single event in this lifecycle is recorded with microsecond timestamps, actor IDs, content hashes, and Cloud Storage URIs. This provides city agencies and emergency coordinators with a tamper-evident audit trail of exactly what was done to protect vulnerable residents before the heat wave peaked."*
 

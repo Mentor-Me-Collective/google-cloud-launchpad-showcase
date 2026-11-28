@@ -356,7 +356,7 @@ header {
         <h4>NVIDIA NIM AI Microservices</h4>
         <ul style="padding-left: 20px; font-size: 13px; color: var(--text-dim); line-height: 1.8; margin-top: 8px;">
           <li><strong>nvidia/nemotron-3.5-bolt-e4b:</strong> Formulates actionable building readiness action plans grounded strictly in verified building facts.</li>
-          <li><strong>meta/llama-3.2-90b-vision-instruct:</strong> Multimodal validation of uploaded chiller gauge and AC inspection photos.</li>
+          <li><strong>nvidia/nemotron-3.5-super-vl-120b-a12b:</strong> Advisory AI check of staff photo proof (thermostat, drinking water, blinds); the manager decides.</li>
           <li><strong>Deterministic Fallback:</strong> Zero-failover template engine guarantees 100% operational continuity if AI is offline.</li>
         </ul>
       </div>
@@ -518,7 +518,7 @@ const speakerNotes = [
   },
   {
     speaker: "Enterprise Cloud & NIM Architecture · 0:30 - 0:45",
-    text: "ClimateOps deploys a production-grade serverless architecture on Google Cloud Run with Firestore event sourcing, Secret Manager, and short-lived Cloud Storage signed URLs. For intelligence, we orchestrate NVIDIA NIM microservices using nemotron-3.5-bolt-e4b for structured readiness synthesis and llama-3.2-90b-vision for photo proof inspection. If external AI APIs become unavailable, an automated deterministic fallback guarantees 100% operational continuity."
+    text: "ClimateOps deploys a production-grade serverless architecture on Google Cloud Run with Firestore event sourcing, Secret Manager, and short-lived Cloud Storage signed URLs. For intelligence, we orchestrate NVIDIA NIM microservices using nemotron-3.5-bolt-e4b for structured readiness synthesis and nemotron-3.5-super-vl for an advisory photo proof check. If external AI APIs become unavailable, an automated deterministic fallback guarantees 100% operational continuity."
   },
   {
     speaker: "Explainable 5-Factor Scoring · 0:45 - 1:00",
