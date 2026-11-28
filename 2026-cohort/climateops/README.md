@@ -3,7 +3,7 @@
 > **Status (28 Nov 2026):** Live on **Google Cloud** (Cloud Run, Firestore, Cloud Storage, Secret Manager, Cloud Scheduler) with **NVIDIA NIM** (Nemotron 3.5 for cited briefs, Nemotron Super VL for the photo check). 108 automated tests passing.
 
 ## Demo Video, Deck & Summary
-- **Recorded Walkthrough Video (under 5 min):** [climateops_walkthrough.mp4](docs/09-submission/climateops_walkthrough.mp4)
+- **Recorded Walkthrough Video (under 5 min):** [Watch on YouTube](https://youtu.be/_WyRHUPcL2w) · [climateops_walkthrough.mp4](docs/09-submission/climateops_walkthrough.mp4)
 - **Presentation Deck (8 slides):** [ClimateOps_Deck.pdf](docs/09-submission/ClimateOps_Deck.pdf)
 - **Written Summary (3 pages):** [ClimateOps_Summary.pdf](docs/09-submission/ClimateOps_Summary.pdf)
 - **Live Production URL:** [https://climateops-api-4twvqq3jta-uc.a.run.app](https://climateops-api-4twvqq3jta-uc.a.run.app)
@@ -110,7 +110,7 @@ Copy `.env.example` to `.env` (git-ignored) for real keys; see [TEAM-START.md](T
 ## Submission links
 - Deployed application: **https://climateops-api-4twvqq3jta-uc.a.run.app**
 - OpenAPI / Swagger Docs: **https://climateops-api-4twvqq3jta-uc.a.run.app/docs**
-- Recorded walkthrough (<=5 min): **[Video walkthrough of the app](docs/09-submission/climateops_walkthrough.mp4)**
+- Recorded walkthrough (<=5 min): **[Watch on YouTube](https://youtu.be/_WyRHUPcL2w)** ([MP4 file](docs/09-submission/climateops_walkthrough.mp4))
 - Presentation (<=8 slides): **[ClimateOps_Deck.pdf](docs/09-submission/ClimateOps_Deck.pdf)**
 - Written summary (<=3 pages): **[ClimateOps_Summary.pdf](docs/09-submission/ClimateOps_Summary.pdf)** ([text version](docs/09-submission/summary.md))
 
