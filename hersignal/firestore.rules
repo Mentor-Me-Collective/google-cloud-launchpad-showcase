@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidUser(data) {
+      return data.userId == request.auth.uid
+        && data.anonymizeDemographics is bool
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidSymptom(data) {
+      return data.userId == request.auth.uid
+        && data.timestamp is int
+        && data.formattedDate is string && data.formattedDate.size() > 0
+        && data.category is string && data.category.size() > 0
+        && data.tags is list
+        && data.severity is int && data.severity >= 1 && data.severity <= 10
+        && data.transcript is string && data.transcript.size() > 0
+        && data.clinicalSummary is string
+        && (!('medicationTaken' in data) || data.medicationTaken == null || data.medicationTaken is string)
+        && (!('createdAt' in data) || data.createdAt is timestamp)
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidContact(data) {
+      return data.userId == request.auth.uid
+        && data.name is string && data.name.size() > 0
+        && data.relationship is string
+        && data.phoneNumber is string && data.phoneNumber.size() > 0
+        && data.notifyOnSevereFlare is bool
+        && (!('createdAt' in data) || data.createdAt is timestamp)
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow write: if isOwner(userId) && (request.method == 'delete' || isValidUser(request.resource.data));
+
+      match /symptoms/{symptomId} {
+        allow read: if isOwner(userId);
+        allow write: if isOwner(userId) && (request.method == 'delete' || isValidSymptom(request.resource.data));
+      }
+
+      match /contacts/{contactId} {
+        allow read: if isOwner(userId);
+        allow write: if isOwner(userId) && (request.method == 'delete' || isValidContact(request.resource.data));
+      }
+    }
+  }
+}

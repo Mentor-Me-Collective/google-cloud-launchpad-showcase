@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-hersigna-d4737764-52ca-4ace-a77f-47d1e57c19a1</string>
+    <string name="recaptcha_site_key" translatable="false">6Lc79BMuAAAAADnbQkDoQo3Ft8fJnKusVKK9120w</string>
+</resources>

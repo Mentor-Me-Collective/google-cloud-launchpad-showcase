@@ -1,0 +1,41 @@
+{
+  "$schema": "https://firebase.google.com/schemas/firestore/blueprint.json",
+  "entities": {
+    "User": {
+      "path": "/users/{userId}",
+      "fields": {
+        "userId": { "type": "string" },
+        "anonymizeDemographics": { "type": "boolean" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "subcollections": {
+        "symptoms": {
+          "fields": {
+            "userId": { "type": "string" },
+            "timestamp": { "type": "integer" },
+            "formattedDate": { "type": "string" },
+            "category": { "type": "string" },
+            "tags": { "type": "array", "items": { "type": "string" } },
+            "severity": { "type": "integer" },
+            "transcript": { "type": "string" },
+            "clinicalSummary": { "type": "string" },
+            "medicationTaken": { "type": "string", "optional": true },
+            "createdAt": { "type": "timestamp" },
+            "updatedAt": { "type": "timestamp" }
+          }
+        },
+        "contacts": {
+          "fields": {
+            "userId": { "type": "string" },
+            "name": { "type": "string" },
+            "relationship": { "type": "string" },
+            "phoneNumber": { "type": "string" },
+            "notifyOnSevereFlare": { "type": "boolean" },
+            "createdAt": { "type": "timestamp" },
+            "updatedAt": { "type": "timestamp" }
+          }
+        }
+      }
+    }
+  }
+}

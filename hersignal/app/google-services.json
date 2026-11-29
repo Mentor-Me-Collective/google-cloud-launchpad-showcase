@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1004342898220",
+    "project_id": "gen-lang-client-0636196605",
+    "storage_bucket": "gen-lang-client-0636196605.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1004342898220:android:36f9826c2b1616c75dab89",
+        "android_client_info": {
+          "package_name": "com.aistudio.hersignal.medx"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1004342898220-vnamur0apa9jkgecn79eluqm4pcugn4n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.hersignal.medx",
+            "certificate_hash": "8127d2ba7ee58d907f9d167ebbb7fb7e368f592f"
+          }
+        },
+        {
+          "client_id": "1004342898220-lifoi2eilvcdmajkp129e047tfsc3gjo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJCk_R_FU0YRj2wfyDLEQzY32725kO3to"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1004342898220-lifoi2eilvcdmajkp129e047tfsc3gjo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
