@@ -55,7 +55,7 @@ NVIDIA NIM (Nemotron model, nvidia/nemotron-3.5-lightning-30b-a3b) turns a paren
 
 ## Demo video
 
-Watch the demo video (3 min 13 s): [ConsentKey demo on Google Drive](https://drive.google.com/file/d/1QuyjEgReofzzNve4MrWH1LMFJiLmQAj5/view?usp=sharing)
+Watch the demo video (3 min 13 s): [ConsentKey demo on Google Drive](https://drive.google.com/file/d/18-DJuIlJh49p5aSHk0vIJuyTPfCfs9TJ/view?usp=drive_link)
 
 Presentation deck (8 slides): [docs/ConsentKey-Demo-Presentation.pdf](docs/ConsentKey-Demo-Presentation.pdf)
 
