@@ -1,0 +1,18 @@
+=== A: thinking OFF, 5 tokens (planned setting) ===
+../security/test_files/supplies.jpg: NO PERSON
+  HTTP 200
+  finish_reason: stop
+  content: 'NO'
+  separate reasoning field: False
+=== B: thinking switch NOT sent, 5 tokens ===
+../security/test_files/supplies.jpg: HOLD (ValueError)
+  HTTP 200
+  finish_reason: length
+  content: ''
+  separate reasoning field: True
+=== C: thinking switch NOT sent, 512 tokens ===
+../security/test_files/supplies.jpg: NO PERSON
+  HTTP 200
+  finish_reason: stop
+  content: 'NO'
+  separate reasoning field: True

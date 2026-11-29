@@ -1,0 +1,11 @@
+school_id,name,type,region,resource_level
+S01,Maple Grove Elementary,elementary,north,mid
+S02,Riverbend Elementary,elementary,east,low
+S03,Cedar Hollow Middle,middle,north,mid
+S04,Lakeview Middle,middle,south,high
+S05,Summit Ridge High,high,west,mid
+S06,Oakdale High,high,east,high
+S07,Pinecrest Elementary,elementary,south,low
+S08,Willow Creek Middle,middle,west,low
+S09,Harbor Light Elementary,elementary,east,low
+S10,Granite Peak High,high,north,high

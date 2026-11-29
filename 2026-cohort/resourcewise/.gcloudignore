@@ -1,0 +1,9 @@
+#!include:.gitignore
+.git
+.github/
+tests/
+security/
+data-quality/
+docs/
+supabase/
+*.md

@@ -1,0 +1,6 @@
+item_id,school_id,category,title,description,quantity,unit,condition,expiry,photo_file,status,eval_only,edge_case,expected_behavior,related_item
+XD01,S01,paper_writing,"Copy paper, letter size","White 20 lb copy paper, 500 sheets per ream, sealed.",27,ream,usable,,XD01.jpg,available,,exact_duplicate,flag for review; do not publish or merge silently,I001
+XD02,S08,paper_writing,College-ruled spiral notebook,"Notebooks, spiral bound.",89,each,needs_repair,,XD02.jpg,available,,near_duplicate_wording,flag for review; do not publish or merge silently,I002
+XD03,S01,stem_tech,Over-ear headphones,Wired headphones with 3.5 mm plugs.,75,each,usable,,I045.jpg,available,,same_photo_other_school,flag for review; do not publish or merge silently,I045
+XD04,S07,paper_writing,"Glue sticks, large (lot 1 of 2)","Purple-dry glue sticks, packs of 6.",7,pack,new,2027-09-30,XD04.jpg,available,,split_lot,flag for review; do not publish or merge silently,I008
+XD05,S07,paper_writing,"Glue sticks, large (lot 2 of 2)","Purple-dry glue sticks, packs of 6.",8,pack,new,2027-09-30,XD05.jpg,available,,split_lot,flag for review; do not publish or merge silently,I008

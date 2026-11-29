@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/python/3.14.2/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspaces/resourcewise/security
+plugins: platformdirs-4.14.0, anyio-4.15.1
+collecting ... collected 12 items
+
+test_nvidia_person.py::test_yes_means_person PASSED                      [  8%]
+test_nvidia_person.py::test_no_means_no_person PASSED                    [ 16%]
+test_nvidia_person.py::test_unexpected_answer_is_held PASSED             [ 25%]
+test_nvidia_person.py::test_server_error_is_held PASSED                  [ 33%]
+test_nvidia_person.py::test_missing_key_is_held PASSED                   [ 41%]
+test_nvidia_person.py::test_key_only_in_header_and_image_shrunk PASSED   [ 50%]
+test_nvidia_person.py::test_think_block_then_no PASSED                   [ 58%]
+test_nvidia_person.py::test_think_block_then_yes PASSED                  [ 66%]
+test_nvidia_person.py::test_unfinished_think_is_held PASSED              [ 75%]
+test_nvidia_person.py::test_answer_buried_in_sentence_is_held PASSED     [ 83%]
+test_nvidia_person.py::test_two_answers_is_held PASSED                   [ 91%]
+test_nvidia_person.py::test_empty_answer_is_held PASSED                  [100%]
+
+============================== 12 passed in 0.28s ==============================
