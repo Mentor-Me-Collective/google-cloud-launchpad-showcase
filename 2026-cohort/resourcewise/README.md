@@ -93,7 +93,7 @@ Security was designed in from the start. Each control has a test or evidence fil
 | Web scan | OWASP ZAP baseline: 0 fails, 9 warnings, 59 passes. Rerun after deploy | `security/` ZAP report |
 | Account security | MFA required for every team member's Supabase account | `DECISIONS.md` (Nov 14) |
 
-TODO: XSS checks (XI10, XI11) and the post-deploy ZAP rerun, once the app screens are live.
+Still to do: XSS checks (XI10, XI11) and a ZAP rerun against the live service, once the app screens are live.
 
 ## Data and accuracy testing
 
@@ -123,7 +123,7 @@ Known weak spot: math manipulatives (pattern blocks, base-ten blocks, fraction t
 
 **2. App**
 
-TODO: final steps once the app screens are merged. The app reads the Supabase **Project URL** and **anon** key from environment settings (names in `docs/newly-handoff.md`). Never put the `service_role` key in the app.
+Still to do once the app screens are merged: the app will read the Supabase **Project URL** and **anon** key from environment settings (names in `docs/newly-handoff.md`). Never put the `service_role` key in the app.
 
 **3. Deploy the photo service (Google Cloud Run)**
 
@@ -160,9 +160,11 @@ Never commit `.env` or API keys. `.gitignore` already excludes them.
 
 ## Demo
 
-- Demo video (3:43): TODO new YouTube link
+- Demo video (3:43): [ResourceWise demo on YouTube](https://youtu.be/LkonXdXMgbc)
+- App walkthrough video (1:55): [ResourceWise app walkthrough on YouTube](https://youtu.be/Z1OZafpB8vw)
+- Clickable app prototype: [ResourceWise Prototype](https://claude.ai/artifact/NusWdy9EEu9UFJWSCXtHTU) (fictional data; follows the same rules as the Supabase database and photo service)
 - Slides (8 slides): [ResourceWise Capstone Deck](https://claude.ai/artifact/424CEk4xfUNSSfwewB9ToE)
-- Written summary (3 pages max): [ResourceWise Written Summary](https://claude.ai/artifact/F2jaXyZHPjYX6Q7E4rcAz7)
+- Written summary (3 pages max): [ResourceWise Written Summary](https://docs.google.com/document/d/1B2yTlt6jEWg-k76ZKqEhV5seQLf4UHcpmFPDjYwZnSU/edit?usp=sharing)
 - Security evidence: [`security/evidence/`](security/evidence/) holds the test logs, the audit chain verification (`verify-ok.txt`, `verify-tampered.txt`) and the Supabase rule checks
 
 ## Known limitations
