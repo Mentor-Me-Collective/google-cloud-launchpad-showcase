@@ -1,0 +1,5 @@
+rule,units_wasted,waste_value_ngn,waste_kg,waste_pct_of_demand,stockout_days,lost_sales_units,wape_pct
+10% on shortfall,13,16900,7.0,0.8,14,94,29.0
+10% on demand (PRD v1.1),13,16900,7.0,0.8,13,87,29.0
+20% on demand (agreed),44,51200,20.6,2.8,8,54,29.0
+30% on demand,55,61400,24.4,3.5,8,51,29.0

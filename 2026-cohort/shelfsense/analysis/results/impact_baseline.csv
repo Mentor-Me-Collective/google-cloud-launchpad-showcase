@@ -1,0 +1,2 @@
+baseline_waste_rate,applies_to,source,is_synthetic
+0.087,all five products,"owner_by_feel in src/forecast.py, synthetic data, 5 seeds",True

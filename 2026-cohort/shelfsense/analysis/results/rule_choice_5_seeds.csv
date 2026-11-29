@@ -1,0 +1,7 @@
+rule,waste_pct_of_demand,stockout_days_per_28_days,lost_sales_units_per_28_days
+Owner by feel,8.7,15.4,94.4
+"10% on shortfall, 2-day cover, no order on Discount/Move (before v1.2)",0.0,50.2,401.8
+"10% on shortfall, cover until next delivery, no order on Discount/Move",0.3,12.0,83.4
+"10% on demand, cover until next delivery, order on every card",0.7,9.2,46.6
+"20% on demand, cover until next delivery, order on every card (v1.2)",1.5,6.4,29.2
+"30% on demand, cover until next delivery, order on every card",2.9,5.0,22.8
