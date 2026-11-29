@@ -192,7 +192,7 @@ Breadcrumbs for the next cohort, if you want to build on ResourceWise:
 | E.L. Lucas | Team lead, Cloud Cybersecurity | Product brief, threat model and team plan, audit chain verification and tamper test, PR reviews, least-privilege cloud setup, Team Hub, README, deck and video |
 | Darrylynn Dean | Cloud Cybersecurity | Photo intake checks, location stripping, NVIDIA person detection with thinking-model handling, photo fingerprinting, held-photo policy and 7-day auto-delete, rejected-photo evidence, T4 prompt injection plan, gitleaks, OWASP ZAP, deploy files and Google Cloud deployment |
 | Ramya Kota | Cloud Data Analytics | Seed data and answer keys, eval_only holdout and scoring scripts, 49 cleaned and licensed photos, 50-need matching test set, edge cases and injection strings, Supabase schema, rules and hardening, live database checks, photo column lock, NVIDIA category suggestion |
-| Xoliswa Sibanyoni | Data Engineer | Prototype backend (listing, matching, claims, handoff codes with lockout, hash-chained audit log), app screens |
+| Xoliswa Sibanyoni | Cloud Engineer | Prototype backend (listing, matching, claims, handoff codes with lockout, hash-chained audit log), app screens |
 
 ## Credits
 
