@@ -14,7 +14,7 @@
 - **Live Console:** <https://coldtrace-app-644777661209.us-central1.run.app>
 - **3-Page Brief:** [docs/ColdTrace_Brief.pdf](docs/ColdTrace_Brief.pdf)
 - **Research & Evaluation Summary:** [docs/RESEARCH_SUMMARY.md](docs/RESEARCH_SUMMARY.md)
-- **Silent app walkthrough (83 s) & screenshots:** [docs/Screenshots and walkthrough/](<docs/Screenshots and walkthrough/>)
+- **Silent app walkthrough (83 s):** [Watch on Google Drive](https://drive.google.com/file/d/1UpsAVnxh48-hX6E1V6b6tdnJ71dQr_zF/view?usp=sharing) · **Screenshots:** [docs/Screenshots and walkthrough/](<docs/Screenshots and walkthrough/>)
 - **Presentation Deck (8 slides):** [docs/ColdTrace — Cold-Chain Operations Console (1).pptx](<docs/ColdTrace — Cold-Chain Operations Console (1).pptx>)
 - **Recorded Walkthrough (≤ 5 min):** [Watch on Google Drive](https://drive.google.com/file/d/1iflIPeFDiDTi-kW6cpJSzHZdk1qhVrG0/view?usp=sharing)
 - **Implementation Plan, Owners & Risks:** [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) · **Security:** [SECURITY.md](docs/SECURITY.md)
@@ -189,7 +189,7 @@ coldtrace/                                            # this showcase folder
 │   ├── USER_RESEARCH.md                                   # Personas, interview guide & evidence log
 │   ├── SECURITY.md                                        # Endpoint access, audit chain, secrets
 │   ├── ColdTrace — Cold-Chain Operations Console (1).pptx # 8-slide presentation deck
-│   ├── Screenshots and walkthrough/                       # 83 s silent walkthrough + console screenshots
+│   ├── Screenshots and walkthrough/                       # Console screenshots (walkthrough video is on Google Drive)
 │   └── weekly-schedule/                                   # Team weekly plan & checklists
 └── src/
     ├── env.example                                        # Sample environment variables (never commit .env)
