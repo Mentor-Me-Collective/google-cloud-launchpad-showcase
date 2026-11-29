@@ -1,0 +1,15 @@
+.git
+.gcloudignore
+.env
+.env.*
+!.env.example
+.venv
+__pycache__
+.pytest_cache
+mobile
+docs
+scripts
+deploy
+*.mp4
+*.mov
+*.pdf
