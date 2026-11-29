@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@import 'uniwind';
+@import 'heroui-native/styles';
+
+/* Let Tailwind's scanner see HeroUI Native's compiled classNames. */
+@source '../node_modules/heroui-native/lib';
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * APP DESIGN TOKENS — the locked visual identity for THIS app.
+ *
+ * Owned by the design system: the infer/plan step writes this block and the
+ * refine path ("warmer", "more playful") edits it. Components consume these
+ * through token utilities (bg-accent, text-foreground, rounded-2xl, …) — they
+ * must NEVER hard-code hex or magic numbers. To restyle the whole app, edit the
+ * tokens here and let components re-snap; do not hand-patch individual screens.
+ *
+ * These override HeroUI Native's defaults (loaded just above), so only declare
+ * what differs. See design/dials.json for variance / motion / density and
+ * design/DESIGN.md for the identity this encodes.
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* @newly:tokens:start — the lock_design step and the refine path rewrite EVERYTHING
+ * between these markers. Hand-edits here are allowed but will be replaced on refine. */
+
+/* Brand accent (primary action color), per color scheme. OKLCH like HeroUI.
+ * The scaffold default is Newly pink (the app icon's magenta) so the Welcome
+ * screen is on-brand out of the box; lock_design replaces it with the app's own. */
+/* ShelfSense is a light app in both phone modes (the picked design is light), so the
+ * dark variant carries the same values. */
+@layer theme {
+  :root {
+    @variant light {
+      --accent: #0a6c45;
+      --accent-foreground: #ffffff;
+      --background: #fafbf6;
+      --foreground: #10293a;
+      --muted: #5f6b6d;
+      --surface: #ffffff;
+      --surface-foreground: #10293a;
+      --surface-secondary: #f2f5ef;
+      --border: #e4eae3;
+      --field-background: #ffffff;
+      --field-foreground: #10293a;
+      --field-placeholder: #8a9597;
+      --field-border: #e4eae3;
+      --success: #1f9d55;
+      --warning: #f5b638;
+      --danger: #e0453a;
+      --danger-foreground: #ffffff;
+      --default: #eef2ec;
+      --default-foreground: #10293a;
+      --segment: #ffffff;
+      --segment-foreground: #10293a;
+    }
+    @variant dark {
+      --accent: #0a6c45;
+      --accent-foreground: #ffffff;
+      --background: #fafbf6;
+      --foreground: #10293a;
+      --muted: #5f6b6d;
+      --surface: #ffffff;
+      --surface-foreground: #10293a;
+      --surface-secondary: #f2f5ef;
+      --border: #e4eae3;
+      --field-background: #ffffff;
+      --field-foreground: #10293a;
+      --field-placeholder: #8a9597;
+      --field-border: #e4eae3;
+      --success: #1f9d55;
+      --warning: #f5b638;
+      --danger: #e0453a;
+      --danger-foreground: #ffffff;
+      --default: #eef2ec;
+      --default-foreground: #10293a;
+      --segment: #ffffff;
+      --segment-foreground: #10293a;
+    }
+  }
+}
+
+/* Base corner radius — the DENSITY dial's lever. Every rounded-* utility derives
+ * from this (HeroUI: --radius-2xl = --radius * 2, etc.). Larger = softer/cozier. */
+@theme {
+  --radius: 0.75rem;
+  /* ShelfSense palette extras: bg-hero, bg-mint, text-leaf, bg-mango-soft, … */
+  --color-hero: #0a6c45;
+  --color-hero-deep: #075537;
+  --color-leaf: #7ee2a8;
+  --color-mint: #e6f5ec;
+  --color-mint-strong: #c9ead6;
+  --color-mango: #f5b638;
+  --color-mango-soft: #fff6e6;
+  --color-mango-ink: #9a5b00;
+  --color-pepper: #e0453a;
+  --color-pepper-soft: #fdecea;
+  --color-sky: #3b6fe0;
+  --color-sky-soft: #e9f0fd;
+  --color-ink: #10293a;
+  /* Type steps measured from the picked design (between the scale's xs/sm/lg). */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 0.875rem;
+  --text-md: 0.8125rem;
+  --text-md--line-height: 1.125rem;
+  --text-title: 1.3125rem;
+  --text-title--line-height: 1.625rem;
+}
+/* @newly:tokens:end */
+
+/* Web-only display fonts (native uses the system font stack: SF Pro / Roboto). */
+:root {
+  --font-display:
+    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
+    Segoe UI Symbol, Noto Color Emoji;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+}
