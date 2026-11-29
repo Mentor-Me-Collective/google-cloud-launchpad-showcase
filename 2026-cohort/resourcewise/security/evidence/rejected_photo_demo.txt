@@ -1,0 +1,14 @@
+ResourceWise photo upload security: rejected uploads
+
+Upload: fake.jpg (a program renamed to .jpg)
+{"check": "T8", "decision": "REJECT", "event": "photo_decision", "item_id": "1", "photo_hash": null, "reason": "not a real image", "severity": "WARNING", "ts": "2026-11-24T04:25:39+00:00"}
+  Endpoint returns HTTP 400: {"decision": "REJECT", "reason": "not a real image", "photo_ref": null, "photo_hash": null}
+
+Upload: big.jpg (over the 5 MB limit)
+{"check": "T8", "decision": "REJECT", "event": "photo_decision", "item_id": "1", "photo_hash": null, "reason": "file too large", "severity": "WARNING", "ts": "2026-11-24T04:25:39+00:00"}
+  Endpoint returns HTTP 400: {"decision": "REJECT", "reason": "file too large", "photo_ref": null, "photo_hash": null}
+
+Upload: pixel_bomb.png (small file, 64 million pixels)
+{"check": "T8", "decision": "REJECT", "event": "photo_decision", "item_id": "1", "photo_hash": null, "reason": "image dimensions too large", "severity": "WARNING", "ts": "2026-11-24T04:25:39+00:00"}
+  Endpoint returns HTTP 400: {"decision": "REJECT", "reason": "image dimensions too large", "photo_ref": null, "photo_hash": null}
+

@@ -1,0 +1,21 @@
+need_id,school_id,category,description,quantity,min_condition,needed_by,status,eval_only
+N31,S07,paper_writing,"Graph paper pads, quarter inch",12,usable,2027-01-06,open,true
+N32,S05,books_learning,French-English dictionaries,23,usable,2026-12-07,open,false
+N33,S03,stem_tech,Digital multimeters,5,usable,2026-11-18,open,true
+N34,S02,paper_writing,"Watercolor paper, heavy weight",37,usable,2026-11-27,open,false
+N35,S08,books_learning,Large-print dyslexia-friendly readers,29,usable,2026-12-23,open,false
+N36,S06,stem_tech,"Safety goggles, tinted",25,usable,2027-01-29,open,false
+N37,S02,paper_writing,"Laminating pouches, letter size",23,usable,2026-12-30,open,false
+N38,S02,books_learning,Grade 4 science textbooks,9,usable,2026-12-05,open,false
+N39,S02,stem_tech,Solar cell kits,25,usable,2027-01-29,open,true
+N40,S09,paper_writing,"Mechanical pencils, 0.7 mm",23,usable,2026-11-28,open,true
+N41,S05,books_learning,Sign language flashcards,11,usable,2026-11-19,open,true
+N42,S07,stem_tech,"Metric rulers, 30 cm",17,usable,2027-01-15,open,false
+N43,S02,paper_writing,"Paint brushes, round tip",20,usable,2026-12-09,open,false
+N44,S01,books_learning,Grade 2 math workbooks,32,usable,2026-11-21,open,false
+N45,S09,stem_tech,Test tube racks,26,usable,2026-11-19,open,false
+N46,S09,paper_writing,"Poster board, white",34,usable,2027-01-01,open,true
+N47,S09,books_learning,"Maps of Europe, wall size",14,usable,2027-01-29,open,false
+N48,S07,stem_tech,Weather station kits,27,usable,2026-12-14,open,false
+N49,S04,paper_writing,"Cardstock, neon colors",5,usable,2026-11-20,open,false
+N50,S09,books_learning,Read-aloud puppet sets,40,usable,2026-12-13,open,false

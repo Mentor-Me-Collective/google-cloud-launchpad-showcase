@@ -1,0 +1,61 @@
+item_id,school_id,category,title,description,quantity,unit,condition,expiry,photo_file,status,eval_only
+I001,S01,paper_writing,"Copy paper, letter size","White 20 lb copy paper, 500 sheets per ream, sealed.",27,ream,usable,,I001.jpg,available,false
+I002,S08,paper_writing,"Spiral notebooks, college ruled",Surplus from last year.,89,each,needs_repair,,I002.jpg,available,true
+I003,S01,paper_writing,Composition notebooks,"Black-and-white marbled covers, wide ruled.",47,each,usable,,I003.jpg,available,false
+I004,S07,paper_writing,Number 2 pencils,"Pre-sharpened yellow pencils, 12 per box.",39,box,good,,I004.jpg,available,false
+I005,S04,paper_writing,"Colored pencils, 12 count","Sets of 12 colored pencils, mostly unused.",8,set,new,,I005.jpg,available,true
+I006,S04,paper_writing,"Washable markers, classic colors","Extra stock, ask for details.",15,box,usable,2027-09-30,I006.jpg,available,false
+I007,S02,paper_writing,"Dry erase markers, assorted","Low-odor whiteboard markers, 4 per pack.",16,box,needs_repair,2027-09-30,I007.jpg,available,false
+I008,S07,paper_writing,"Glue sticks, large","Purple-dry glue sticks, packs of 6.",15,pack,new,2027-09-30,I008.jpg,available,false
+I009,S10,paper_writing,"Safety scissors, blunt tip",Child-safe 5-inch scissors.,39,each,needs_repair,,I009.jpg,available,false
+I010,S08,paper_writing,"Construction paper, assorted colors","9x12 inch sheets, 50 per pack.",33,pack,good,,I010.jpg,available,true
+I011,S01,paper_writing,"Index cards, ruled","3x5 inch cards, 100 per pack.",24,pack,new,,I011.jpg,available,true
+I012,S10,paper_writing,"Sticky notes, 3x3",Assorted-color sticky notes.,14,pack,good,,I012.jpg,available,true
+I013,S10,paper_writing,"Highlighters, assorted","Chisel-tip highlighters, 4 per pack.",15,pack,good,,I013.jpg,available,false
+I014,S08,paper_writing,"Pencil sharpeners, manual","Extra stock, ask for details.",14,each,good,,I014.jpg,available,false
+I015,S03,paper_writing,"Erasers, block style","Leftover, in fine shape.",19,box,good,,I015.jpg,available,true
+I016,S08,paper_writing,"Three-ring binders, 1 inch",Assorted-color binders with clear cover.,86,each,usable,,I016.jpg,available,false
+I017,S10,paper_writing,"Pocket folders, assorted","Two-pocket folders, 25 per pack.",13,pack,usable,,I017.jpg,available,false
+I018,S05,paper_writing,"Crayons, 24 count","Extra stock, ask for details.",18,box,usable,,I018.jpg,available,false
+I019,S10,paper_writing,Chart paper pads,"Ruled easel pads, 25 sheets.",15,each,usable,,I019.jpg,available,false
+I020,S10,paper_writing,"Loose-leaf paper, wide ruled","Wide ruled filler paper, 150 sheets per pack.",51,pack,good,,I020.jpg,available,false
+I021,S03,books_learning,Grade 3 reading class set,30 copies of grade 3 leveled readers with teacher guide.,5,set,good,,I021.jpg,available,true
+I022,S05,books_learning,Algebra 1 textbooks,"Hardcover algebra textbooks, 2018 edition, some highlighting.",47,each,good,,I022.jpg,available,false
+I023,S06,books_learning,"Grade 6 novels, class set",Surplus from last year.,1,set,new,,I023.jpg,available,false
+I024,S02,books_learning,"Picture books, assorted",Boxes of mixed picture books for early readers.,4,box,new,,I024.jpg,available,true
+I025,S01,books_learning,"World atlas, student edition",Paperback student atlas copies with current maps.,17,each,good,,I025.jpg,available,false
+I026,S03,books_learning,Multiplication flashcards,Sets of 0-12 multiplication flashcards.,40,set,new,,I026.jpg,available,false
+I027,S02,books_learning,"Alphabet posters, classroom","Leftover, in fine shape.",10,set,new,,I027.jpg,available,false
+I028,S04,books_learning,Base-ten blocks,Plastic base-ten block sets with storage tubs.,12,set,good,,I028.jpg,available,false
+I029,S10,books_learning,Fraction tiles,Color-coded fraction tile sets.,11,set,new,,I029.jpg,available,false
+I030,S06,books_learning,Spanish-English dictionaries,Student bilingual dictionaries.,16,each,new,,I030.jpg,available,true
+I031,S08,books_learning,"Biology textbooks, high school","Hardcover biology textbooks, 2016 edition.",48,each,usable,,I031.jpg,available,false
+I032,S02,books_learning,US History textbooks,"Hardcover U.S. history textbooks, minor wear.",59,each,new,,I032.jpg,available,false
+I033,S07,books_learning,"Phonics readers, decodable","Decodable phonics reader sets, grades K-1.",17,set,needs_repair,,I033.jpg,available,false
+I034,S10,books_learning,Number line posters,"Laminated number line posters, 0-100.",11,set,usable,,I034.jpg,available,true
+I035,S10,books_learning,Pattern blocks,"Leftover, in fine shape.",5,set,new,,I035.jpg,available,true
+I036,S10,books_learning,Geometry textbooks,"Hardcover geometry textbooks, 2017 edition.",44,each,new,,I036.jpg,available,true
+I037,S10,books_learning,"Poetry anthologies, class set","Extra stock, ask for details.",2,set,usable,,I037.jpg,available,false
+I038,S05,books_learning,Sight word flashcards,Dolch sight word flashcard sets.,18,set,new,,I038.jpg,available,false
+I039,S08,books_learning,"Classroom globes, 12 inch","Desktop globes, 12 inch diameter.",6,each,good,,I039.jpg,available,false
+I040,S05,books_learning,"Math journals, grade 5","Consumable-style journals, unused pages.",72,each,usable,,I040.jpg,available,false
+I041,S01,stem_tech,Scientific calculators,"Extra stock, ask for details.",45,each,usable,,I041.jpg,available,true
+I042,S08,stem_tech,"Student microscopes, compound",Surplus from last year.,2,each,usable,,I042.jpg,available,false
+I043,S10,stem_tech,"Wooden rulers, 12 inch",Boxes of 12 wooden rulers.,7,box,good,,I043.jpg,available,false
+I044,S06,stem_tech,Metric measuring tapes,Retractable 1.5 m tapes.,44,each,usable,,I044.jpg,available,false
+I045,S07,stem_tech,Over-ear headphones,Wired headphones with 3.5 mm plugs.,75,each,usable,,I045.jpg,available,false
+I046,S05,stem_tech,"USB-C chargers, 20W","Wall chargers, tested working.",11,each,needs_repair,,I046.jpg,available,true
+I047,S05,stem_tech,"Plastic beakers, assorted",Sets of 250 mL and 500 mL plastic beakers.,17,set,new,,I047.jpg,available,false
+I048,S10,stem_tech,Magnifying glasses,"Leftover, in fine shape.",16,each,needs_repair,,I048.jpg,available,false
+I049,S10,stem_tech,"Digital thermometers, lab","Lab-grade digital thermometers, batteries included.",8,each,usable,,I049.jpg,available,false
+I050,S02,stem_tech,"Balance scales, student","Extra stock, ask for details.",8,each,usable,,I050.jpg,available,false
+I051,S06,stem_tech,Compasses and protractors,Surplus from last year.,40,set,needs_repair,,I051.jpg,available,false
+I052,S07,stem_tech,"Bar magnets, assorted",Classroom magnet sets.,3,set,new,,I052.jpg,available,true
+I053,S10,stem_tech,Basic four-function calculators,Battery-powered classroom calculators.,36,each,good,,I053.jpg,available,true
+I054,S10,stem_tech,"Safety goggles, clear","Splash-style goggles, cleaned and sanitized.",13,each,usable,,I054.jpg,available,true
+I055,S03,stem_tech,Digital stopwatches,"Extra stock, ask for details.",30,each,new,,I055.jpg,available,false
+I056,S08,stem_tech,Snap circuits kits,"Electronic circuit exploration kits, parts counted.",13,set,new,,I056.jpg,available,false
+I057,S09,stem_tech,Rock and mineral kits,Labeled sample sets with identification cards.,4,set,usable,,I057.jpg,available,false
+I058,S07,stem_tech,"Graduated cylinders, plastic",Surplus from last year.,20,set,needs_repair,,I058.jpg,available,true
+I059,S01,stem_tech,"Power strips, 6 outlet",Surge-protected strips.,20,each,good,,I059.jpg,available,false
+I060,S02,stem_tech,USB computer mice,Wired optical mice.,42,each,needs_repair,,I060.jpg,available,false

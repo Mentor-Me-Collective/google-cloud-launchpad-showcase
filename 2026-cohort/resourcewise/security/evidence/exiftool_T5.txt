@@ -1,0 +1,8 @@
+BEFORE (original photo):
+GPS Version ID                  : 2.3.0.0
+GPS Latitude Ref                : North
+GPS Longitude Ref               : West
+GPS Latitude                    : 32 deg 57' 0.00" N
+GPS Longitude                   : 96 deg 43' 48.00" W
+GPS Position                    : 32 deg 57' 0.00" N, 96 deg 43' 48.00" W
+AFTER (cleaned photo):
