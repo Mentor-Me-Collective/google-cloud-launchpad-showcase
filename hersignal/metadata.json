@@ -1,0 +1,6 @@
+{
+  "name": "HerSignal",
+  "description": "Accessible, zero-friction symptom capture and citation-grounded clinical visit briefs with patient privacy and bias controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
