@@ -1,0 +1,5 @@
+scenario,units_wasted,waste_value_ngn,waste_kg,waste_pct_of_demand,stockout_days,lost_sales_units,wape_pct
+"ShelfSense, cover until next delivery (agreed)",44,51200,20.6,2.8,8,54,29.0
+"ShelfSense, fixed 2-day cover",4,4800,2.0,0.3,46,402,29.0
+"ShelfSense, if every product could be restocked daily",4,4800,2.0,0.3,1,4,29.0
+Owner by feel,182,171600,64.1,11.6,19,140,35.6

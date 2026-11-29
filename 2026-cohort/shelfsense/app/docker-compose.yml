@@ -1,0 +1,49 @@
+name: shelfsense-local
+
+services:
+  firestore:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators
+    command: gcloud emulators firestore start --host-port=0.0.0.0:8080 --project=shelfsense-local
+    ports:
+      - "8080:8080"
+
+  pubsub:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators
+    command: gcloud beta emulators pubsub start --host-port=0.0.0.0:8085 --project=shelfsense-local
+    ports:
+      - "8085:8085"
+
+  storage:
+    image: fsouza/fake-gcs-server:1.52
+    command: -scheme http -port 4443 -backend memory
+    ports:
+      - "4443:4443"
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      SHELF_SENSE_LOCAL_AUTH: "true"
+      SHELF_SENSE_TIMEZONE: "Africa/Johannesburg"
+      SHELF_SENSE_DATA_BACKEND: "sqlite"
+      SHELF_SENSE_DB_PATH: /data/shelfsense.sqlite3
+      FIRESTORE_EMULATOR_HOST: firestore:8080
+      PUBSUB_EMULATOR_HOST: pubsub:8085
+      GOOGLE_CLOUD_PROJECT: shelfsense-local
+      STORAGE_ENDPOINT: http://storage:4443
+      STORAGE_BUCKET: shelfsense-labels
+    ports:
+      - "8000:8000"
+    volumes:
+      - shelfsense-backend-data:/data
+    depends_on:
+      firestore:
+        condition: service_started
+      pubsub:
+        condition: service_started
+      storage:
+        condition: service_started
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+volumes:
+  shelfsense-backend-data:

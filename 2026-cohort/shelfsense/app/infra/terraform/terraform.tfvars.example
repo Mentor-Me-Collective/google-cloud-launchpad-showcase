@@ -1,0 +1,24 @@
+project_id = "your-google-cloud-project-id"
+region     = "africa-south1"
+vpc_name   = "your-existing-vpc-name"
+subnetwork_name = "your-existing-subnet-name"
+
+# Optional: set this to enable the PRD's monthly USD 5 budget alert.
+billing_account_id = ""
+monthly_budget_usd = 5
+
+# First apply with deployment disabled to create the image repository, runtime
+# service account, Firestore IAM grant, and private label-image bucket.
+deploy_backend_service = false
+backend_image          = ""
+# Include every Web/iOS/Android ID used in the Expo build.
+google_client_ids = [
+  "your-web-client-id.apps.googleusercontent.com",
+  "your-ios-client-id.apps.googleusercontent.com",
+  "your-android-client-id.apps.googleusercontent.com",
+]
+allow_public_invoker   = true
+cors_allowed_origins   = ["https://your-frontend.example.com"]
+
+# Optional override; must be globally unique if set.
+storage_bucket_name = ""
