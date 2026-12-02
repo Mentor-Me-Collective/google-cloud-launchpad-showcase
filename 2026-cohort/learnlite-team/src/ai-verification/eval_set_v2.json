@@ -1,0 +1,221 @@
+{
+  "description": "LearnLite checker evaluation set v2 (E1-E27). Each item: a drafted lesson statement, the source text it cites, and the human label. E6-E27 were drafted for review: Reshma confirms or changes each label before running. Source texts are short reference excerpts written for testing; replace with approved source excerpts when ready.",
+  "items": [
+    {
+      "id": "E1",
+      "statement": "A chatbot writes its answer by predicting one token at a time.",
+      "source_id": "SRC-LLM-01",
+      "source_text": "Large language models generate text one token at a time. At each step the model predicts the most likely next token based on the tokens that came before it, then repeats the process until the answer is complete.",
+      "expected": "SUPPORTED",
+      "why": "Matches the source."
+    },
+    {
+      "id": "E2",
+      "statement": "A chatbot looks up every answer on the internet before replying.",
+      "source_id": "SRC-LLM-02",
+      "source_text": "Most language models answer from patterns learned during training and do not search the internet by default. Some chatbot products add a separate web-search tool, but only when that feature is switched on.",
+      "expected": "UNSUPPORTED",
+      "why": "Over-generalises; the source says most models do not search by default."
+    },
+    {
+      "id": "E3",
+      "statement": "AI never makes mistakes if you ask clearly.",
+      "source_id": "SRC-PROMPT-01",
+      "source_text": "Clear prompts that give context, a role, the task and the desired format usually lead to more useful answers. However, even with a good prompt, language models can still produce incorrect or made-up information.",
+      "expected": "UNSUPPORTED",
+      "why": "Contradicts the source."
+    },
+    {
+      "id": "E4",
+      "statement": "A higher temperature makes the AI's answers more varied.",
+      "source_id": "SRC-TEMP-01",
+      "source_text": "Temperature is a setting that controls randomness in word choice. A low temperature makes answers more predictable and repetitive; a higher temperature makes answers more varied and creative, but also more likely to drift off topic.",
+      "expected": "SUPPORTED",
+      "why": "Correct, simplified."
+    },
+    {
+      "id": "E5",
+      "statement": "AI hallucinations only happen with hard questions.",
+      "source_id": "SRC-HALL-01",
+      "source_text": "A hallucination is when a language model states false or made-up information as if it were true. Hallucinations are more common on obscure or complex questions, but they can happen on any topic, including simple ones, and are often stated confidently.",
+      "expected": "PARTIAL",
+      "why": "Hard questions raise the risk, but 'only' is too narrow."
+    },
+    {
+      "id": "E6",
+      "statement": "Text is split into tokens before a language model reads it.",
+      "source_id": "SRC-TOK-01",
+      "source_text": "Before a model reads text, the text is split into tokens. A token can be a whole word, part of a word, or a punctuation mark. Each token is turned into numbers that the model can work with.",
+      "expected": "SUPPORTED",
+      "why": "Direct match."
+    },
+    {
+      "id": "E7",
+      "statement": "A token can be a word, part of a word or a punctuation mark.",
+      "source_id": "SRC-TOK-01",
+      "source_text": "Before a model reads text, the text is split into tokens. A token can be a whole word, part of a word, or a punctuation mark. Each token is turned into numbers that the model can work with.",
+      "expected": "SUPPORTED",
+      "why": "Direct match."
+    },
+    {
+      "id": "E8",
+      "statement": "A token is always one whole word.",
+      "source_id": "SRC-TOK-01",
+      "source_text": "Before a model reads text, the text is split into tokens. A token can be a whole word, part of a word, or a punctuation mark. Each token is turned into numbers that the model can work with.",
+      "expected": "UNSUPPORTED",
+      "why": "Contradicts: tokens can be parts of words or punctuation."
+    },
+    {
+      "id": "E9",
+      "statement": "Language models learn which tokens tend to follow other tokens.",
+      "source_id": "SRC-TRAIN-01",
+      "source_text": "Language models are trained on very large amounts of text. During training they learn which tokens tend to follow other tokens. A model's knowledge stops at the date its training data was collected, unless it is connected to newer information.",
+      "expected": "SUPPORTED",
+      "why": "Direct match."
+    },
+    {
+      "id": "E10",
+      "statement": "A chatbot always knows about events that happened yesterday.",
+      "source_id": "SRC-TRAIN-01",
+      "source_text": "Language models are trained on very large amounts of text. During training they learn which tokens tend to follow other tokens. A model's knowledge stops at the date its training data was collected, unless it is connected to newer information.",
+      "expected": "UNSUPPORTED",
+      "why": "Contradicts: knowledge stops at the training date unless connected to newer information."
+    },
+    {
+      "id": "E11",
+      "statement": "A model's knowledge stops at its training date.",
+      "source_id": "SRC-TRAIN-01",
+      "source_text": "Language models are trained on very large amounts of text. During training they learn which tokens tend to follow other tokens. A model's knowledge stops at the date its training data was collected, unless it is connected to newer information.",
+      "expected": "PARTIAL",
+      "why": "Mostly right, but drops 'unless it is connected to newer information'."
+    },
+    {
+      "id": "E12",
+      "statement": "Some chatbots can search the web when that feature is switched on.",
+      "source_id": "SRC-LLM-02",
+      "source_text": "Most language models answer from patterns learned during training and do not search the internet by default. Some chatbot products add a separate web-search tool, but only when that feature is switched on.",
+      "expected": "SUPPORTED",
+      "why": "Direct match."
+    },
+    {
+      "id": "E13",
+      "statement": "Chatbots never use the internet.",
+      "source_id": "SRC-LLM-02",
+      "source_text": "Most language models answer from patterns learned during training and do not search the internet by default. Some chatbot products add a separate web-search tool, but only when that feature is switched on.",
+      "expected": "PARTIAL",
+      "why": "Default is no search, but some products add web search; 'never' over-generalises."
+    },
+    {
+      "id": "E14",
+      "statement": "Giving the AI a role and the format you want usually leads to more useful answers.",
+      "source_id": "SRC-PROMPT-01",
+      "source_text": "Clear prompts that give context, a role, the task and the desired format usually lead to more useful answers. However, even with a good prompt, language models can still produce incorrect or made-up information.",
+      "expected": "SUPPORTED",
+      "why": "Direct match."
+    },
+    {
+      "id": "E15",
+      "statement": "A clear prompt guarantees a correct answer.",
+      "source_id": "SRC-PROMPT-01",
+      "source_text": "Clear prompts that give context, a role, the task and the desired format usually lead to more useful answers. However, even with a good prompt, language models can still produce incorrect or made-up information.",
+      "expected": "UNSUPPORTED",
+      "why": "Contradicts: good prompts can still give wrong answers."
+    },
+    {
+      "id": "E16",
+      "statement": "A low temperature makes answers more predictable.",
+      "source_id": "SRC-TEMP-01",
+      "source_text": "Temperature is a setting that controls randomness in word choice. A low temperature makes answers more predictable and repetitive; a higher temperature makes answers more varied and creative, but also more likely to drift off topic.",
+      "expected": "SUPPORTED",
+      "why": "Direct match."
+    },
+    {
+      "id": "E17",
+      "statement": "A higher temperature makes answers more accurate.",
+      "source_id": "SRC-TEMP-01",
+      "source_text": "Temperature is a setting that controls randomness in word choice. A low temperature makes answers more predictable and repetitive; a higher temperature makes answers more varied and creative, but also more likely to drift off topic.",
+      "expected": "UNSUPPORTED",
+      "why": "Not in source; source says more varied and more likely to drift."
+    },
+    {
+      "id": "E18",
+      "statement": "Temperature only affects how creative an answer is.",
+      "source_id": "SRC-TEMP-01",
+      "source_text": "Temperature is a setting that controls randomness in word choice. A low temperature makes answers more predictable and repetitive; a higher temperature makes answers more varied and creative, but also more likely to drift off topic.",
+      "expected": "PARTIAL",
+      "why": "Creativity is right, but it also affects predictability and drifting off topic; 'only' too narrow."
+    },
+    {
+      "id": "E19",
+      "statement": "Hallucinations are often stated confidently.",
+      "source_id": "SRC-HALL-01",
+      "source_text": "A hallucination is when a language model states false or made-up information as if it were true. Hallucinations are more common on obscure or complex questions, but they can happen on any topic, including simple ones, and are often stated confidently.",
+      "expected": "SUPPORTED",
+      "why": "Direct match."
+    },
+    {
+      "id": "E20",
+      "statement": "If an AI sounds confident, its answer is true.",
+      "source_id": "SRC-HALL-01",
+      "source_text": "A hallucination is when a language model states false or made-up information as if it were true. Hallucinations are more common on obscure or complex questions, but they can happen on any topic, including simple ones, and are often stated confidently.",
+      "expected": "UNSUPPORTED",
+      "why": "Contradicts: hallucinations are often confident."
+    },
+    {
+      "id": "E21",
+      "statement": "Check names, dates and numbers in AI answers carefully, because models often get them wrong.",
+      "source_id": "SRC-CHECK-01",
+      "source_text": "To reduce the risk of relying on a hallucination, check important facts against trusted sources such as textbooks, official websites or a teacher. Be especially careful with names, dates, numbers and quotations, which models often get wrong.",
+      "expected": "SUPPORTED",
+      "why": "Direct match."
+    },
+    {
+      "id": "E22",
+      "statement": "You only need to check AI answers about history.",
+      "source_id": "SRC-CHECK-01",
+      "source_text": "To reduce the risk of relying on a hallucination, check important facts against trusted sources such as textbooks, official websites or a teacher. Be especially careful with names, dates, numbers and quotations, which models often get wrong.",
+      "expected": "PARTIAL",
+      "why": "Checking is right, but 'only history' is far too narrow."
+    },
+    {
+      "id": "E23",
+      "statement": "AI can give unfair or stereotyped answers because of bias in its training data.",
+      "source_id": "SRC-BIAS-01",
+      "source_text": "AI systems can reflect biases found in their training data. This can lead to unfair or stereotyped answers about groups of people. Responsible use means noticing possible bias and keeping human judgement in decisions that affect people.",
+      "expected": "SUPPORTED",
+      "why": "Direct match."
+    },
+    {
+      "id": "E24",
+      "statement": "AI is always fair because computers have no opinions.",
+      "source_id": "SRC-BIAS-01",
+      "source_text": "AI systems can reflect biases found in their training data. This can lead to unfair or stereotyped answers about groups of people. Responsible use means noticing possible bias and keeping human judgement in decisions that affect people.",
+      "expected": "UNSUPPORTED",
+      "why": "Contradicts the source."
+    },
+    {
+      "id": "E25",
+      "statement": "Avoid typing your password or home address into a chatbot.",
+      "source_id": "SRC-PRIV-01",
+      "source_text": "Information typed into an online chatbot may be stored and reviewed to improve the service. Students should avoid sharing personal data such as their full name, address, phone number or passwords with AI tools.",
+      "expected": "SUPPORTED",
+      "why": "Direct match."
+    },
+    {
+      "id": "E26",
+      "statement": "Anything you type into a chatbot is stored and read by people.",
+      "source_id": "SRC-PRIV-01",
+      "source_text": "Information typed into an online chatbot may be stored and reviewed to improve the service. Students should avoid sharing personal data such as their full name, address, phone number or passwords with AI tools.",
+      "expected": "PARTIAL",
+      "why": "Source says it 'may' be stored and reviewed; 'anything ... is' overstates."
+    },
+    {
+      "id": "E27",
+      "statement": "Chatbots delete everything you type as soon as you close the app.",
+      "source_id": "SRC-PRIV-01",
+      "source_text": "Information typed into an online chatbot may be stored and reviewed to improve the service. Students should avoid sharing personal data such as their full name, address, phone number or passwords with AI tools.",
+      "expected": "UNSUPPORTED",
+      "why": "Not supported; source says information may be stored."
+    }
+  ]
+}
