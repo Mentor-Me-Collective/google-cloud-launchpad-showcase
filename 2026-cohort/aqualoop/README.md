@@ -2,7 +2,7 @@
 
 **Order. Deliver. Return. Repeat.**
 
-AquaLoop is the order book small water refill businesses never had. Customers keep ordering the way they already do, by text or voice note. Gemini turns each message into a clear order, simple rules decide what is safe, and the owner always has the final say. The driver's run sheet and the container count update on their own.
+AquaLoop is the order book small water refill businesses never had. Customers keep ordering the way they already do, by text or voice note. Gemini turns each message into a clear order, simple rules decide what is safe, and the owner always has the final say. The demo connects the owner review workflow with driver run sheets and container tracking.
 
 **UN SDG 8 · Decent Work and Economic Growth** · Mentor Me Collective × Google Cloud Launchpad BUILD · Fall 2026
 
@@ -12,7 +12,7 @@ AquaLoop is the order book small water refill businesses never had. Customers ke
 | **Demo video (4:44)** | [Watch on Google Drive](https://drive.google.com/file/d/1vCivJ9TvJRwy8fWXXm89wegkZt5zw6kU/view?usp=drivesdk) |
 | **Presentation deck (8 slides)** | [docs/AquaLoop_Capstone_Deck.pptx](docs/AquaLoop_Capstone_Deck.pptx) |
 | **Written summary (3 pages)** | [docs/AquaLoop_Written_Summary.pdf](docs/AquaLoop_Written_Summary.pdf) |
-| **Team repository** | https://github.com/Monica4eva/aqualoop (branch `integration/mvp`) |
+| **Team repository** | https://github.com/mazibukofp/aqualoop (branch `integration/mvp`; original project: https://github.com/Monica4eva/aqualoop) |
 
 > All households, names and orders in the demo are fictional. The demo has no passwords: pick a role and a household on the welcome screen.
 
@@ -53,7 +53,7 @@ One app, three roles, one shared order book.
 | Role | What they do | What they get |
 |---|---|---|
 | **Customer** | Text or speak an order, change a repeat order, skip a week, mark empties ready for pickup | An instant "What we understood" card, upcoming deliveries, and a container ledger with deposits |
-| **Owner** | Review only the messages that need a person, then approve, edit or reply | A queue where each held message shows what the customer said, what AquaLoop understood, and the exact reason it was held |
+| **Owner** | Review pending messages, then approve, edit or reply | A queue where each held message shows what the customer said, what AquaLoop understood, and the exact reason it was held |
 | **Driver** | Work the morning or afternoon run | A stop sheet with drops, empties to collect (including damaged ones) and a load sheet. No messages to read |
 
 **Every feature answers an interview finding:**
@@ -84,6 +84,8 @@ One app, three roles, one shared order book.
 
 ![Architecture](docs/screenshots/architecture.png)
 
+*Original architecture diagram; the December 1 update adds live Nemotron verification and frontend request controls as described below.*
+
 **Design rule: the AI reads, the rules decide, and the owner approves.**
 
 | Layer | Service | What it does |
@@ -102,7 +104,9 @@ After Gemini reads a message, the app applies rule codes **R1 to R13** (for exam
 
 ### NVIDIA
 
-AquaLoop is powered by **Gemini AI on Google Cloud**, with an integrated **NVIDIA Nemotron secondary verification** capability pending activation. Nemotron gets the same message, instructions and schema as Gemini, and if the two models disagree on intent or quantity, rule **R11** sends the order to the owner. The integration is implemented and deployed to the backend; live Nemotron inference is pending API authorization. We have tested the backend fallback, so when NVIDIA is unavailable the app keeps working on Gemini alone.
+AquaLoop uses **Gemini on Vertex AI** for structured order extraction and **NVIDIA Nemotron 3.5 Bolt E4B** (`nvidia/nemotron-3.5-bolt-e4b`) for independent secondary verification. Live inference was activated and tested on 1 December 2026. Enable the NVIDIA second check in Settings to use it. Nemotron compares the original customer message with Gemini's extracted order, checking intent, quantities, products, returns and delivery details. When verification disagrees or is unavailable, the enabled verification path flags R11 for owner review. Cloud orders are saved pending owner approval.
+
+The NVIDIA API credential is stored in Secret Manager and accessed by the backend service account; it is not embedded in the browser. The public frontend proxy limits general API requests to 60 per minute and AI requests to 10 per minute per client IP key per instance, with at most three concurrent AI requests per instance. These are demo safeguards, not distributed rate limits or a guaranteed spending cap.
 
 ### API endpoints
 
@@ -120,7 +124,7 @@ AquaLoop is powered by **Gemini AI on Google Cloud**, with an integrated **NVIDI
 
 ### Data model
 
-Four tables in the `aqualoop` schema: `households`, `orders`, `delivery_runs` and `container_returns` ([full schema](docs/AquaLoop_Database_Schema.csv)). The database enforces the business rules too: intent must be one of nine values, confidence must sit between 0 and 1, damaged containers can never exceed those returned, and each date holds one morning and one afternoon run. Migration `001_order_integration.sql` adds product line items, return details and a unique request ID, so **a customer who sends the same message twice never gets two orders**.
+Four tables in the `aqualoop` schema: `households`, `orders`, `delivery_runs` and `container_returns` ([full schema](docs/AquaLoop_Database_Schema.csv)). The database enforces the business rules too: intent must be one of the allowed values, confidence must sit between 0 and 1, damaged containers can never exceed those returned, and each date holds one morning and one afternoon run. Migration `001_order_integration.sql` adds product line items, return details and a unique request ID, so repeated submissions using the same request ID are rejected. The application also checks recent duplicate messages within a household; this is not a database-wide guarantee against duplicate message content.
 
 ---
 
@@ -171,7 +175,7 @@ psql -d AquaLoop -f database/migrations/001_order_integration.sql
 
 ### Deploying your own copy
 
-1. **Backend:** deploy the Hono API (`backend/api-service/`) to Cloud Run with a dedicated service account. Give it a scoped Cloud SQL user whose password is stored in Secret Manager, and access to Vertex AI. Set `GEMINI_MODEL` to the Gemini model you want to use.
+1. **Backend:** deploy the Hono API (`backend/api-service/`) to Cloud Run with a dedicated service account. Give it a scoped Cloud SQL user whose password is stored in Secret Manager, and access to Vertex AI. Set `GEMINI_MODEL` to an available Vertex AI model (the tested deployment used `gemini-3.8-flash`). For secondary verification, configure `NVIDIA_API_KEY` through Secret Manager and set `NVIDIA_MODEL=nvidia/nemotron-3.5-bolt-e4b`. The NVIDIA endpoint defaults to `https://integrate.api.nvidia.com/v1`. Configure Cloud SQL connectivity and database settings for your own environment.
 2. **Frontend:** build the web export with `EXPO_PUBLIC_USE_CLOUD=true` and `EXPO_PUBLIC_CLOUD_API_URL=/backend`, then deploy it with the Express proxy in its own Cloud Run service. Set `BACKEND_URL` to the API's URL.
 
 Keep API keys and passwords in Secret Manager or environment settings. Never commit them to the repository.
@@ -184,9 +188,13 @@ Keep API keys and passwords in Secret Manager or environment settings. Never com
 |---|---|
 | Rule engine (local Test Lab, `src/features/aqua/utils/test-lab.ts`) | **25 of 25 passed** on intent, routing and owner-review rules, including duplicates, incomplete requests, complaints and stock limits |
 | Cloud API and database | Health check passes; all 20 households served from Cloud SQL; duplicate request IDs rejected; approvals, rejections and edited approvals saved |
-| Recorded end-to-end run (28 Nov) | A chat change went from customer to owner to driver and back to the customer's schedule with no manual steps |
+| Recorded end-to-end run (28 Nov) | A chat change was demonstrated through customer, owner and driver views, including owner approval |
 | Voice | A voice order (five 20L containers on 5 December, afternoon) was transcribed, saved as order 15 and confirmed |
 | Live Gemini safety | A 10-container next-day party order was held with four flags: not sure enough, unusually large, after the cutoff, no run that day |
+
+| NVIDIA verification (1 Dec) | Six logged checks: four agreements and two disagreements, including isolated and live tests |
+| Live R11 and persistence (1 Dec) | Orders 34 and 36 saved with the requested quantities and dates; incomplete order 35 saved with no quantity and R1, R8 and R11 for owner review |
+| Frontend v7 rate limiting (1 Dec) | Ten invalid requests returned HTTP 400; the next two returned HTTP 429. No AI inference was needed for this test |
 
 ### Known limitations
 
@@ -197,11 +205,11 @@ We tested our own app hard and wrote down what we found:
 - Pressing **Enter** in the chat sometimes doesn't send the message; the send button always works.
 - **Skip** on the Deliveries screen has no effect yet, and some state (skips, standing orders, parts of the ledger) is still stored in the browser rather than Cloud SQL.
 - Voice notes with only background noise can be transcribed as invented words. Gemini then marks them "unclear," so they go to the owner, but a speech check before upload is still needed.
-- The public demo has no end-user logins. The backend stays private behind Cloud Run IAM, and the demo uses fictional data only.
+- The public demo has no end-user logins or enforced end-user role authorization. The backend stays private behind Cloud Run IAM, but allowed proxy endpoints are publicly accessible. Rate limits and concurrency controls are per instance; distributed abuse protection and client IP handling require further validation. Use fictional data only. Delivery-run assignment, cross-device synchronization and server-side rule enforcement are not complete.
 
 ## Next steps
 
-- **Next 30 days:** activate Nemotron inference once API authorization is granted; logins for owners and drivers; every screen on Cloud SQL; run the 30-message acceptance suite against live Gemini.
+- **Next 30 days:** add logins and role authorization for owners and drivers; strengthen API abuse protection; connect remaining screens to Cloud SQL; run the 30-message acceptance suite against live Gemini and Nemotron.
 - **Pilot:** one refill operator in Gaborone, one route. Measure owner admin time, driver call-backs, on-time drops and empties returned, before and after.
 - **Long term:** WhatsApp Business intake, more languages and route planning, so more refill businesses can grow without more paperwork.
 
@@ -218,8 +226,8 @@ We tested our own app hard and wrote down what we found:
 | Team member | Track | Contributions |
 |---|---|---|
 | **Rishik Ram** | Team Lead | Coordination and workstream planning, integration follow-up, live app testing and bug log, written summary, presentation deck and demo video |
-| **Monica Dube-Sekhwela** | AI Cloud Leader | Newly hackathon prototype, customer interviews, intake and order book spec, Gemini instructions, rules R1 to R11, 30 test messages, business case |
-| **Phumelele Mazibuko** | Cloud Engineering | Local and Cloud SQL databases, Hono API, Gemini text and voice processing, owner review persistence, Cloud Run deployment, Cloud Build CI/CD, technical report |
+| **Monica Dube-Sekhwela** | AI Cloud Leader | Newly prototype, customer interviews, intake and order book spec, Gemini instructions, rules R1 to R11, 30 test messages, business case |
+| **Phumelele Mazibuko** | Cloud Engineering | Local and Cloud SQL databases, Hono API, Gemini text and voice processing, owner review persistence, Cloud Run deployment, Cloud Build CI/CD, NVIDIA Nemotron integration and live verification, API rate limiting and concurrent request controls, technical report |
 | **Landy Ernide Cadet** | Cloud Data Analytics | Database-to-KPI mapping, practice data, data quality checks, Looker Studio operations dashboard |
 | **Sydney White** | Cloud Cybersecurity | Authentication and privacy review, data retention sign-off, auth and secret hardening, integration merges |
 
