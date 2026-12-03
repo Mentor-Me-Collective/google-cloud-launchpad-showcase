@@ -1,0 +1,14 @@
+{
+  "name": "aqualoop-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.7.5",
+    "google-auth-library": "^10.0.0"
+  }
+}

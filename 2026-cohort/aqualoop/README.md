@@ -241,3 +241,7 @@ We tested our own app hard and wrote down what we found:
 | [Intake and order book handover](docs/AquaLoop_Intake_and_Order_Book_Handover.pdf) | Gemini instructions, business rules and the 30 test messages |
 | [Technical report](docs/AquaLoop_Final_Technical_Report.docx) | Architecture, infrastructure, API, deployment and test evidence |
 | [Database schema](docs/AquaLoop_Database_Schema.csv) | Every table and column |
+
+## Application source code
+
+The application source is included in the [app/](app/) directory. Run application setup commands from that directory. Backend and frontend deployment paths are relative to app/.
