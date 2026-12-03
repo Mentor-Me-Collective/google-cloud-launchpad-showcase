@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@import 'uniwind';
+@import 'heroui-native/styles';
+
+/* Let Tailwind's scanner see HeroUI Native's compiled classNames. */
+@source '../node_modules/heroui-native/lib';
+
+/* ════════════════════════════════════════════════════════════════════════════
+ * APP DESIGN TOKENS — the locked visual identity for THIS app.
+ *
+ * Owned by the design system: the infer/plan step writes this block and the
+ * refine path ("warmer", "more playful") edits it. Components consume these
+ * through token utilities (bg-accent, text-foreground, rounded-2xl, …) — they
+ * must NEVER hard-code hex or magic numbers. To restyle the whole app, edit the
+ * tokens here and let components re-snap; do not hand-patch individual screens.
+ *
+ * These override HeroUI Native's defaults (loaded just above), so only declare
+ * what differs. See design/dials.json for variance / motion / density and
+ * design/DESIGN.md for the identity this encodes.
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* @newly:tokens:start — AquaLoop: light sky app (the chosen picture is light, so dark mode uses the same values). */
+@layer theme {
+  :root {
+    @variant light {
+      --background: #F3F8FD;
+      --foreground: #0E1E3A;
+      --muted: #5B6B88;
+      --surface: #FFFFFF;
+      --surface-foreground: #0E1E3A;
+      --surface-secondary: #E4F1FC;
+      --surface-secondary-foreground: #0E1E3A;
+      --default: #E4F1FC;
+      --default-foreground: #0E1E3A;
+      --accent: #1E8BE6;
+      --accent-foreground: #FFFFFF;
+      --border: #E3EAF5;
+      --field-background: #FFFFFF;
+      --field-foreground: #0E1E3A;
+      --field-placeholder: #8A97AE;
+      --success: #22C3A0;
+      --warning: #FF8A3D;
+      --danger: #E5484D;
+      --segment: #FFFFFF;
+      --segment-foreground: #0E1E3A;
+      --overlay: #FFFFFF;
+      --overlay-foreground: #0E1E3A;
+    }
+    @variant dark {
+      --background: #F3F8FD;
+      --foreground: #0E1E3A;
+      --muted: #5B6B88;
+      --surface: #FFFFFF;
+      --surface-foreground: #0E1E3A;
+      --surface-secondary: #E4F1FC;
+      --surface-secondary-foreground: #0E1E3A;
+      --default: #E4F1FC;
+      --default-foreground: #0E1E3A;
+      --accent: #1E8BE6;
+      --accent-foreground: #FFFFFF;
+      --border: #E3EAF5;
+      --field-background: #FFFFFF;
+      --field-foreground: #0E1E3A;
+      --field-placeholder: #8A97AE;
+      --success: #22C3A0;
+      --warning: #FF8A3D;
+      --danger: #E5484D;
+      --segment: #FFFFFF;
+      --segment-foreground: #0E1E3A;
+      --overlay: #FFFFFF;
+      --overlay-foreground: #0E1E3A;
+    }
+  }
+}
+
+@theme {
+  --radius: 0.5rem;
+  --color-sky: #E4F1FC;
+  --color-sky-deep: #CFE6FA;
+  --color-hero: #DDF2FC;
+  --color-ai: #7B4DFF;
+  --color-ai-soft: #EFE9FF;
+  --color-amber: #FF8A3D;
+  --color-amber-soft: #FFF1E6;
+  --color-lagoon: #22C3A0;
+  --color-lagoon-soft: #E3F8F2;
+  --color-aqua: #14C8C8;
+}
+/* @newly:tokens:end */
+
+/* Web-only display fonts (native uses the system font stack: SF Pro / Roboto). */
+:root {
+  --font-display:
+    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
+    Segoe UI Symbol, Noto Color Emoji;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+}
